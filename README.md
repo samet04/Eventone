@@ -53,27 +53,6 @@ support it.
 - Material You colors, light and dark theme, themed icon
 - English, German, Spanish, French, Italian, Dutch, Polish, Portuguese and Turkish
 
-## Requirements
-
-Android 9 (API 28) or later. Building requires Android Studio with JDK 17 or later.
-
-```sh
-./gradlew assembleDebug        # build
-./gradlew testDebugUnitTest    # unit tests
-./gradlew connectedAndroidTest # signal tests on a device or emulator
-```
-
-### Publishing an update
-
-Set `githubRepository=owner/name` in `gradle.properties` once, so that the app knows where to look
-for updates. For every release:
-
-1. Increase `versionCode` and `versionName` in `app/build.gradle.kts`.
-2. Build an APK signed with the same key as before.
-3. Publish a GitHub release whose tag is the `versionName`, e.g. `v1.1`, and attach the APK.
-
-Drafts and pre-releases are not offered to users.
-
 ## How it works
 
 The equalizer, dynamics and limiter run in a `DynamicsProcessing` effect attached to the global
