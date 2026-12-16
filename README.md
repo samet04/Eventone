@@ -1,0 +1,110 @@
+# Eventone
+
+Eventone is a system-wide equalizer and sound processor for Android. It works with every app that plays
+audio – music players, video apps, browsers, games – without root and without the apps having to
+support it.
+
+## Features
+
+**Sound**
+- 10-band graphic equalizer (processed internally with 31 third-octave bands), optionally with
+  separate curves for the left and right channel
+- Automatic pre-amp that prevents clipping from boosts
+- Equal loudness: keeps bass and treble audible at low volume (ISO 226)
+- Bass and treble booster with adjustable corner frequency
+- Live spectrum analyzer and response graph
+
+**Dynamics**
+- Compressor / night mode for films with quiet dialogue
+- Volume leveler that evens out loudness differences between songs and videos
+- Dynamic bass, noise gate, limiter, attenuator and channel balance
+
+**Space**
+- Reverb with four room types, applied to all apps
+- Surround virtualizer for headphones
+
+**Personal**
+- Headphone correction: search the [AutoEQ](https://github.com/jaakkopasanen/AutoEq) database
+  of about 8,800 headphones in the app, or load a `ParametricEQ.txt` / `GraphicEQ.txt` file
+- Hearing profile from a short hearing test
+- Device profiles: every output device (speaker, wired, Bluetooth, USB) keeps its own settings
+- App profiles: apps get their own settings while they play
+- Backup and restore of all settings and profiles as a JSON file
+
+**Everywhere**
+- Quick settings tile, home screen widget, A/B comparison and undo
+- Opens from the "Equalizer" entry of music players
+- Update check: reports new releases on GitHub, with the option to skip a version
+- Material You colors, light and dark theme, themed icon
+- English, German, Spanish, French, Italian, Dutch, Polish, Portuguese and Turkish
+
+## Requirements
+
+Android 9 (API 28) or later. Building requires Android Studio with JDK 17 or later.
+
+```sh
+./gradlew assembleDebug        # build
+./gradlew testDebugUnitTest    # unit tests
+./gradlew connectedAndroidTest # signal tests on a device or emulator
+```
+
+### Publishing an update
+
+Set `githubRepository=owner/name` in `gradle.properties` once, so that the app knows where to look
+for updates. For every release:
+
+1. Increase `versionCode` and `versionName` in `app/build.gradle.kts`.
+2. Build an APK signed with the same key as before.
+3. Publish a GitHub release whose tag is the `versionName`, e.g. `v1.1`, and attach the APK.
+
+Drafts and pre-releases are not offered to users.
+
+## How it works
+
+The equalizer, dynamics and limiter run in a `DynamicsProcessing` effect attached to the global
+output mix (audio session 0), which Android applies to all playback.
+
+Reverb is not offered as a global effect by the public API; normally it only reaches apps that
+announce their audio session. To make it work with every app, the reverb is created as an insert
+effect on the output mix through the hidden `AudioEffect` constructor. This uses reflection on an
+API that is not on Android's blocked list, but it is not public API and may stop working on future
+Android versions or on some devices. The app then falls back to the reverb for apps that announce
+their session, and shows this in the interface.
+
+Device manufacturers can change or remove audio effects. If a device does not support the
+multiband stage, the app shows which features have no effect.
+
+## Permissions and privacy
+
+The app contains no analytics, ads or tracking. It only connects to GitHub, for the two purposes
+listed under `INTERNET`; as with any website, GitHub sees the IP address.
+
+If backup is turned on in the Android settings, Android may also save the app's settings and profiles,
+including the hearing profile, to the user's Google account.
+
+| Permission | Why |
+| --- | --- |
+| `MODIFY_AUDIO_SETTINGS` | Attach the audio effects |
+| `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE`, `POST_NOTIFICATIONS` | Keep the effects running while other apps play; the notification turns them off |
+| `RECEIVE_BOOT_COMPLETED` | Restore the effects after a restart if they were on |
+| `RECORD_AUDIO` | Only for the optional spectrum analyzer, requested when it is turned on. Android requires it to analyze the output; nothing is recorded or stored |
+| `INTERNET` | AutoEQ search: downloads the headphone list and the chosen correction from `raw.githubusercontent.com`. Update check: asks `api.github.com` for the latest release, at most once a day when the app is opened; can be turned off in the settings |
+| Notification access (optional) | Only for app profiles. Android reveals which app is playing media only to notification listeners. The app does not read, store or change notifications |
+
+## License
+
+© 2026 Samet Azak
+
+This project is licensed under the
+[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+license (CC BY-NC-SA 4.0); see [LICENSE](LICENSE). You may share and adapt it for non-commercial
+purposes if you give credit and distribute your changes under the same license.
+
+The libraries used by the app (AndroidX, Jetpack Compose, Kotlin) are licensed under the
+Apache License 2.0 and keep their own license.
+
+## Credits
+
+Headphone corrections come from the [AutoEQ](https://github.com/jaakkopasanen/AutoEq) project by
+Jaakko Pasanen, released under the MIT license. They are downloaded on demand and not included
+in this repository.

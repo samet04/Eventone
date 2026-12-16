@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="window_background">#FFFFF8F4</color>
+
+    <!-- Widget before Android 12, in the app's own palette. -->
+    <color name="widget_background">#FF181B20</color>
+    <color name="widget_background_on">#FFFFB547</color>
+    <color name="widget_text">#FFECE9E3</color>
+    <color name="widget_on_text">#FF2A1A00</color>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material You: system colors derived from the wallpaper, dark variant. -->
+    <color name="window_background">@android:color/system_neutral1_900</color>
+
+    <color name="widget_background">@android:color/system_neutral1_800</color>
+    <color name="widget_background_on">@android:color/system_accent1_200</color>
+    <color name="widget_text">@android:color/system_neutral1_50</color>
+    <color name="widget_on_text">@android:color/system_accent1_800</color>
+</resources>

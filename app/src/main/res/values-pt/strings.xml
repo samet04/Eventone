@@ -1,0 +1,196 @@
+<resources>
+    <string name="app_name">Eventone</string>
+
+    <string name="master_switch">Ativar ou desativar o equalizador</string>
+    <string name="status_off">Desativado</string>
+    <string name="status_starting">Iniciando …</string>
+    <string name="status_global">Ativo para toda a saída de áudio</string>
+    <string name="status_sessions">Ativo somente para apps registrados</string>
+    <string name="status_unavailable">Os efeitos de áudio não estão disponíveis neste dispositivo</string>
+    <string name="master_on">Sim</string>
+    <string name="master_off">Não</string>
+
+    <string name="compare_original">A/B: Ouvir original</string>
+    <string name="undo">Desfazer</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancelar</string>
+    <string name="delete">Excluir</string>
+    <string name="input_range">De %1$s a %2$s dB</string>
+
+    <string name="tab_sound">Som</string>
+    <string name="tab_dynamics">Dinâmica</string>
+    <string name="tab_space">Espaço</string>
+    <string name="tab_personal">Pessoal</string>
+
+    <string name="eq_title">Equalizador gráfico</string>
+    <string name="eq_reset">Redefinir</string>
+    <string name="eq_fader_description">Nível em %1$s hertz</string>
+    <string name="eq_fader_reset">Redefinir para 0 dB</string>
+    <string name="eq_fader_input">Inserir valor</string>
+    <string name="eq_fader_hint">Tocar duas vezes redefine um controle para 0 dB; pressionar e segurar permite inserir um valor.</string>
+    <string name="eq_graph_description">Resposta em frequência total de todos os efeitos sonoros</string>
+    <string name="eq_linked">Ambos os canais</string>
+    <string name="eq_left">Esquerdo</string>
+    <string name="eq_right">Direito</string>
+
+    <string name="spectrum">Espectro</string>
+    <string name="spectrum_unavailable">Indisponível neste dispositivo</string>
+
+    <string name="preamp_title">Pre-Amp automático</string>
+    <string name="preamp_description">Reduz o nível conforme o maior aumento para que nada sature</string>
+    <string name="preamp_active">Redução atual: %1$s</string>
+
+    <string name="loudness_title">Equal Loudness</string>
+    <string name="loudness_description">Compensa a audição em volume baixo (ISO 226)</string>
+    <string name="loudness_amount">Intensidade</string>
+    <string name="loudness_level">Volume %1$s, nível de audição estimado %2$d fons</string>
+
+    <string name="bass_title">Bass Booster</string>
+    <string name="bass_gain">Aumento</string>
+    <string name="shelf_frequency">Frequência de corte</string>
+
+    <string name="treble_title">Treble Booster</string>
+
+    <string name="dynamics_unsupported">Este dispositivo não é compatível com o estágio multibanda. O compressor, o Dynamic Bass e o Noise Gate não têm efeito.</string>
+    <string name="compressor_title">Compressor / Modo noturno</string>
+    <string name="compressor_description">Realça trechos baixos e suaviza os altos, p. ex. para filmes com diálogos baixos</string>
+    <string name="compressor_limiter_hint">Sem o limiter, o compressor pode saturar.</string>
+    <string name="dynamic_bass_title">Dynamic Bass</string>
+    <string name="dynamic_bass_description">Realça graves baixos e reduz os altos para que nada estoure</string>
+    <string name="gate_title">Noise Gate</string>
+    <string name="gate_description">Suprime chiado e zumbido baixos abaixo do limite</string>
+
+    <string name="attenuator_title">Atenuador</string>
+    <string name="attenuator_description">Reduz o nível antes de todos os outros efeitos</string>
+    <string name="attenuator_amount">Redução</string>
+
+    <string name="balance_title">Balanço dos canais</string>
+    <string name="balance_label">Balanço</string>
+    <string name="balance_left">Esquerda %1$s</string>
+    <string name="balance_right">Direita %1$s</string>
+    <string name="balance_center">Centro</string>
+
+    <string name="limiter_title">Limiter</string>
+    <string name="limiter_description">Limita os picos e evita a saturação</string>
+    <string name="limiter_threshold">Limite</string>
+
+    <string name="session_note">Este dispositivo não permite %1$s para toda a saída, apenas em apps que registram a sessão de áudio (p. ex. muitos players de música). Registrados no momento: %2$d</string>
+    <string name="hall_title">Reverberação</string>
+    <string name="hall_size">Tamanho da sala</string>
+    <string name="hall_mix">Quantidade de reverberação</string>
+    <string name="room_room">Sala</string>
+    <string name="room_hall">Salão</string>
+    <string name="room_plate">Plate</string>
+    <string name="room_cathedral">Igreja</string>
+    <string name="virtualizer_title">Surround</string>
+    <string name="virtualizer_description">Amplia o palco estéreo, melhor com fones de ouvido</string>
+
+    <string name="profiles_title">Perfis de dispositivo</string>
+    <string name="profiles_description">Cada dispositivo de saída mantém suas próprias configurações e muda automaticamente</string>
+    <string name="profiles_current">Dispositivo atual: %1$s</string>
+    <string name="profiles_saved">Perfis salvos</string>
+    <string name="device_speaker">Alto-falante</string>
+    <string name="device_wired">Fones com fio</string>
+    <string name="device_bluetooth">Bluetooth</string>
+    <string name="device_usb">Áudio USB</string>
+
+    <string name="correction_title">Correção de fones</string>
+    <string name="correction_description">Nivela a resposta em frequência dos seus fones de ouvido</string>
+    <string name="correction_none">Nenhuma correção carregada</string>
+    <string name="correction_loaded">Carregada: %1$s</string>
+    <string name="correction_pasted">Correção colada</string>
+    <string name="correction_error">O arquivo não contém filtros legíveis.</string>
+    <string name="correction_open">Abrir arquivo</string>
+    <string name="correction_paste">Colar texto</string>
+    <string name="correction_apply">Aplicar</string>
+    <string name="correction_hint">Há perfis para muitos fones de ouvido no projeto AutoEQ (github.com/jaakkopasanen/AutoEq). Use os arquivos “ParametricEQ.txt” ou “GraphicEQ.txt”.</string>
+
+    <string name="hearing_title">Perfil auditivo</string>
+    <string name="hearing_description">Correção pessoal a partir de um teste de audição rápido</string>
+    <string name="hearing_none">Nenhum teste de audição feito ainda.</string>
+    <string name="hearing_start">Iniciar teste de audição</string>
+    <string name="hearing_repeat">Repetir teste de audição</string>
+    <string name="hearing_result">Aumento em dB</string>
+    <string name="hearing_intro">Coloque os fones de ouvido, procure um lugar silencioso e ajuste o volume como faria para ouvir normalmente. Não o altere durante o teste.\n\nVocê ouvirá tons em cada ouvido, um de cada vez. O resultado vale para estes fones e não substitui um exame de audição feito por um médico.</string>
+    <string name="hearing_step">%1$s · %2$s</string>
+    <string name="hearing_instruction">Ajuste o controle deslizante até conseguir ouvir o tom pulsante por pouco.</string>
+    <string name="hearing_level">Nível do tom de teste</string>
+    <string name="hearing_begin">Iniciar</string>
+    <string name="hearing_next">Avançar</string>
+    <string name="hearing_done">Concluir</string>
+    <string name="ear_left">Ouvido esquerdo</string>
+    <string name="ear_right">Ouvido direito</string>
+    <string name="ear_left_short">E</string>
+    <string name="ear_right_short">D</string>
+
+    <string name="join_and">%1$s e %2$s</string>
+
+    <string name="appearance_title">Aparência</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Escuro</string>
+    <string name="dynamic_color_title">Cores do sistema (Material You)</string>
+    <string name="dynamic_color_description">Usa as cores do seu papel de parede</string>
+    <string name="language_title">Idioma</string>
+    <string name="language_system">Idioma do sistema</string>
+    <string name="language_unsupported">Nesta versão do Android, o app segue o idioma do sistema.</string>
+
+    <string name="widget_description">Ativa e desativa o equalizador com um toque</string>
+
+    <string name="notification_channel">Eventone ativo</string>
+    <string name="notification_title">O Eventone está ativo</string>
+    <string name="notification_turn_off">Desativar</string>
+
+    <string name="leveler_title">Nivelador de volume</string>
+    <string name="leveler_description">Equilibra as diferenças de volume entre músicas e vídeos, lentamente para preservar a dinâmica dentro de cada música</string>
+    <string name="leveler_compressor_hint">O compressor está ativado e assume essa tarefa.</string>
+    <string name="app_profiles_title">Perfis de apps</string>
+    <string name="app_profiles_description">Apps para os quais você cria um perfil usam configurações próprias durante a reprodução</string>
+    <string name="app_profiles_access_hint">Para saber qual app está tocando, o Android exige acesso às notificações. O app não lê notificações.</string>
+    <string name="app_profiles_grant">Conceder acesso</string>
+    <string name="app_profiles_nothing_playing">Nada está tocando agora.</string>
+    <string name="app_profiles_playing">Tocando agora: %1$s</string>
+    <string name="app_profiles_create">Criar perfil para %1$s</string>
+    <string name="profiles_active">%1$s (ativo)</string>
+    <string name="backup_title">Backup</string>
+    <string name="backup_description">Salva todas as configurações e perfis em um arquivo ou os restaura, por ex. em um celular novo.</string>
+    <string name="backup_export">Exportar</string>
+    <string name="backup_import">Importar</string>
+    <string name="backup_exported">Backup salvo.</string>
+    <string name="backup_export_failed">Não foi possível salvar o backup.</string>
+    <string name="backup_imported">Backup restaurado.</string>
+    <string name="backup_import_failed">O arquivo não é um backup válido.</string>
+    <string name="autoeq_search">Pesquisar no AutoEQ</string>
+    <string name="autoeq_search_hint">Modelo de fone, por ex. HD 600</string>
+    <string name="autoeq_no_results">Nenhum fone encontrado.</string>
+    <string name="autoeq_count">Fones disponíveis: %1$d. Digite para pesquisar.</string>
+    <string name="autoeq_error">Falha no download. Verifique a conexão com a Internet.</string>
+    <string name="autoeq_credit">Correções do projeto AutoEQ de Jaakko Pasanen (licença MIT).</string>
+    <string name="autoeq_retry">Tentar novamente</string>
+
+    <string name="settings_title">Configurações</string>
+    <string name="back">Voltar</string>
+    <string name="general_title">Geral</string>
+    <string name="start_on_boot_title">Iniciar com o celular</string>
+    <string name="start_on_boot_description">Restaura os efeitos após uma reinicialização se estavam ativados</string>
+    <string name="updates_title">Atualizações</string>
+    <string name="updates_auto_title">Verificar automaticamente</string>
+    <string name="updates_auto_description">Procura uma nova versão no GitHub uma vez por dia ao abrir o app</string>
+    <string name="updates_check">Verificar agora</string>
+    <string name="updates_checking">Verificando…</string>
+    <string name="updates_current">Você tem a versão mais recente.</string>
+    <string name="updates_none">Nenhuma versão foi publicada ainda.</string>
+    <string name="updates_failed">Falha na verificação. Verifique a conexão com a Internet.</string>
+    <string name="updates_available">A versão %1$s está disponível.</string>
+    <string name="update_dialog_title">Atualização disponível</string>
+    <string name="update_dialog_text">O Eventone %1$s está disponível. Você tem a versão %2$s.</string>
+    <string name="update_notes">Novidades</string>
+    <string name="update_download">Baixar</string>
+    <string name="update_later">Mais tarde</string>
+    <string name="update_skip">Pular esta versão</string>
+    <string name="about_title">Sobre</string>
+    <string name="about_version">Versão %1$s</string>
+    <string name="about_license">Licença: CC BY-NC-SA 4.0</string>
+    <string name="about_github">Ver no GitHub</string>
+    <string name="open_failed">Nenhum app encontrado para abrir o link.</string>
+</resources>

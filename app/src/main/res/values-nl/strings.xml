@@ -1,0 +1,196 @@
+<resources>
+    <string name="app_name">Eventone</string>
+
+    <string name="master_switch">Equalizer aan of uit</string>
+    <string name="status_off">Uit</string>
+    <string name="status_starting">Starten …</string>
+    <string name="status_global">Actief voor alle audio-uitvoer</string>
+    <string name="status_sessions">Alleen actief voor geregistreerde apps</string>
+    <string name="status_unavailable">Audio-effecten zijn niet beschikbaar op dit apparaat</string>
+    <string name="master_on">Aan</string>
+    <string name="master_off">Uit</string>
+
+    <string name="compare_original">A/B: Origineel beluisteren</string>
+    <string name="undo">Ongedaan maken</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Annuleren</string>
+    <string name="delete">Verwijderen</string>
+    <string name="input_range">Van %1$s tot %2$s dB</string>
+
+    <string name="tab_sound">Geluid</string>
+    <string name="tab_dynamics">Dynamiek</string>
+    <string name="tab_space">Ruimte</string>
+    <string name="tab_personal">Persoonlijk</string>
+
+    <string name="eq_title">Grafische equalizer</string>
+    <string name="eq_reset">Resetten</string>
+    <string name="eq_fader_description">Niveau bij %1$s hertz</string>
+    <string name="eq_fader_reset">Resetten naar 0 dB</string>
+    <string name="eq_fader_input">Waarde invoeren</string>
+    <string name="eq_fader_hint">Dubbeltikken zet een schuif terug op 0 dB, lang indrukken opent de waarde-invoer.</string>
+    <string name="eq_graph_description">Totale frequentierespons van alle geluidseffecten</string>
+    <string name="eq_linked">Beide kanalen</string>
+    <string name="eq_left">Links</string>
+    <string name="eq_right">Rechts</string>
+
+    <string name="spectrum">Spectrum</string>
+    <string name="spectrum_unavailable">Niet beschikbaar op dit apparaat</string>
+
+    <string name="preamp_title">Automatische pre-amp</string>
+    <string name="preamp_description">Verlaagt het niveau met de grootste versterking, zodat niets clipt</string>
+    <string name="preamp_active">Huidige verlaging: %1$s</string>
+
+    <string name="loudness_title">Equal Loudness</string>
+    <string name="loudness_description">Compenseert het gehoor bij laag volume (ISO 226)</string>
+    <string name="loudness_amount">Sterkte</string>
+    <string name="loudness_level">Volume %1$s, geschat luisterniveau %2$d phon</string>
+
+    <string name="bass_title">Bass Booster</string>
+    <string name="bass_gain">Versterking</string>
+    <string name="shelf_frequency">Kantelfrequentie</string>
+
+    <string name="treble_title">Treble Booster</string>
+
+    <string name="dynamics_unsupported">Dit apparaat ondersteunt de multibandtrap niet. Compressor, Dynamic Bass en Noise Gate hebben geen effect.</string>
+    <string name="compressor_title">Compressor / Nachtmodus</string>
+    <string name="compressor_description">Versterkt zachte passages en temt harde, bijv. voor films met zachte dialogen</string>
+    <string name="compressor_limiter_hint">Zonder limiter kan de compressor clippen.</string>
+    <string name="dynamic_bass_title">Dynamic Bass</string>
+    <string name="dynamic_bass_description">Versterkt zachte bas en haalt harde bas terug, zodat niets dreunt</string>
+    <string name="gate_title">Noise Gate</string>
+    <string name="gate_description">Onderdrukt zacht gesis en gebrom onder de drempel</string>
+
+    <string name="attenuator_title">Attenuator</string>
+    <string name="attenuator_description">Verlaagt het niveau vóór alle andere effecten</string>
+    <string name="attenuator_amount">Verlaging</string>
+
+    <string name="balance_title">Kanaalbalans</string>
+    <string name="balance_label">Balans</string>
+    <string name="balance_left">Links %1$s</string>
+    <string name="balance_right">Rechts %1$s</string>
+    <string name="balance_center">Midden</string>
+
+    <string name="limiter_title">Limiter</string>
+    <string name="limiter_description">Begrenst pieken en voorkomt clipping</string>
+    <string name="limiter_threshold">Drempel</string>
+
+    <string name="session_note">Dit apparaat staat %1$s niet toe voor de hele uitvoer, alleen in apps die hun audiosessie registreren (bijv. veel muziekspelers). Nu geregistreerd: %2$d</string>
+    <string name="hall_title">Galm</string>
+    <string name="hall_size">Ruimtegrootte</string>
+    <string name="hall_mix">Hoeveelheid galm</string>
+    <string name="room_room">Kamer</string>
+    <string name="room_hall">Zaal</string>
+    <string name="room_plate">Plate</string>
+    <string name="room_cathedral">Kerk</string>
+    <string name="virtualizer_title">Surround</string>
+    <string name="virtualizer_description">Verbreedt het stereobeeld, het best met koptelefoon</string>
+
+    <string name="profiles_title">Apparaatprofielen</string>
+    <string name="profiles_description">Elk uitvoerapparaat behoudt eigen instellingen en wordt automatisch gewisseld</string>
+    <string name="profiles_current">Huidig apparaat: %1$s</string>
+    <string name="profiles_saved">Opgeslagen profielen</string>
+    <string name="device_speaker">Luidspreker</string>
+    <string name="device_wired">Bedrade koptelefoon</string>
+    <string name="device_bluetooth">Bluetooth</string>
+    <string name="device_usb">USB-audio</string>
+
+    <string name="correction_title">Koptelefooncorrectie</string>
+    <string name="correction_description">Maakt de frequentierespons van je koptelefoon vlak</string>
+    <string name="correction_none">Geen correctie geladen</string>
+    <string name="correction_loaded">Geladen: %1$s</string>
+    <string name="correction_pasted">Geplakte correctie</string>
+    <string name="correction_error">Het bestand bevat geen leesbare filters.</string>
+    <string name="correction_open">Bestand openen</string>
+    <string name="correction_paste">Tekst plakken</string>
+    <string name="correction_apply">Toepassen</string>
+    <string name="correction_hint">Profielen voor veel koptelefoons vind je bij het AutoEQ-project (github.com/jaakkopasanen/AutoEq). Gebruik de bestanden „ParametricEQ.txt” of „GraphicEQ.txt”.</string>
+
+    <string name="hearing_title">Gehoorprofiel</string>
+    <string name="hearing_description">Persoonlijke correctie op basis van een korte gehoortest</string>
+    <string name="hearing_none">Nog geen gehoortest gedaan.</string>
+    <string name="hearing_start">Gehoortest starten</string>
+    <string name="hearing_repeat">Gehoortest herhalen</string>
+    <string name="hearing_result">Versterking in dB</string>
+    <string name="hearing_intro">Zet je koptelefoon op, zoek een rustige plek en stel het volume in zoals je normaal luistert. Verander het niet tijdens de test.\n\nJe hoort om de beurt tonen in elk oor. Het resultaat geldt voor deze koptelefoon en vervangt geen gehoortest bij een arts.</string>
+    <string name="hearing_step">%1$s · %2$s</string>
+    <string name="hearing_instruction">Stel de schuifregelaar zo in dat je de pulserende toon net nog hoort.</string>
+    <string name="hearing_level">Niveau van de testtoon</string>
+    <string name="hearing_begin">Starten</string>
+    <string name="hearing_next">Volgende</string>
+    <string name="hearing_done">Klaar</string>
+    <string name="ear_left">Linkeroor</string>
+    <string name="ear_right">Rechteroor</string>
+    <string name="ear_left_short">L</string>
+    <string name="ear_right_short">R</string>
+
+    <string name="join_and">%1$s en %2$s</string>
+
+    <string name="appearance_title">Weergave</string>
+    <string name="theme_system">Systeem</string>
+    <string name="theme_light">Licht</string>
+    <string name="theme_dark">Donker</string>
+    <string name="dynamic_color_title">Systeemkleuren (Material You)</string>
+    <string name="dynamic_color_description">Gebruikt de kleuren van je achtergrond</string>
+    <string name="language_title">Taal</string>
+    <string name="language_system">Systeemtaal</string>
+    <string name="language_unsupported">Op deze Android-versie volgt de app de systeemtaal.</string>
+
+    <string name="widget_description">Zet de equalizer met één tik aan en uit</string>
+
+    <string name="notification_channel">Eventone actief</string>
+    <string name="notification_title">Eventone is actief</string>
+    <string name="notification_turn_off">Uitschakelen</string>
+
+    <string name="leveler_title">Volume-egalisatie</string>
+    <string name="leveler_description">Vlakt volumeverschillen tussen nummers en video\'s af, langzaam zodat de dynamiek binnen een nummer behouden blijft</string>
+    <string name="leveler_compressor_hint">De compressor staat aan en neemt deze taak over.</string>
+    <string name="app_profiles_title">App-profielen</string>
+    <string name="app_profiles_description">Apps waarvoor je een profiel maakt, krijgen tijdens het afspelen eigen instellingen</string>
+    <string name="app_profiles_access_hint">Om te zien welke app afspeelt, vereist Android toegang tot meldingen. De app leest geen meldingen.</string>
+    <string name="app_profiles_grant">Toegang verlenen</string>
+    <string name="app_profiles_nothing_playing">Er wordt nu niets afgespeeld.</string>
+    <string name="app_profiles_playing">Speelt nu: %1$s</string>
+    <string name="app_profiles_create">Profiel maken voor %1$s</string>
+    <string name="profiles_active">%1$s (actief)</string>
+    <string name="backup_title">Back-up</string>
+    <string name="backup_description">Slaat alle instellingen en profielen op in een bestand of zet ze terug, bijv. op een nieuwe telefoon.</string>
+    <string name="backup_export">Exporteren</string>
+    <string name="backup_import">Importeren</string>
+    <string name="backup_exported">Back-up opgeslagen.</string>
+    <string name="backup_export_failed">De back-up kon niet worden opgeslagen.</string>
+    <string name="backup_imported">Back-up teruggezet.</string>
+    <string name="backup_import_failed">Het bestand is geen geldige back-up.</string>
+    <string name="autoeq_search">AutoEQ doorzoeken</string>
+    <string name="autoeq_search_hint">Koptelefoonmodel, bijv. HD 600</string>
+    <string name="autoeq_no_results">Geen koptelefoons gevonden.</string>
+    <string name="autoeq_count">Beschikbare koptelefoons: %1$d. Typ om te zoeken.</string>
+    <string name="autoeq_error">Downloaden mislukt. Controleer de internetverbinding.</string>
+    <string name="autoeq_credit">Correcties uit het AutoEQ-project van Jaakko Pasanen (MIT-licentie).</string>
+    <string name="autoeq_retry">Opnieuw proberen</string>
+
+    <string name="settings_title">Instellingen</string>
+    <string name="back">Terug</string>
+    <string name="general_title">Algemeen</string>
+    <string name="start_on_boot_title">Starten met de telefoon</string>
+    <string name="start_on_boot_description">Herstelt de effecten na een herstart als ze aan stonden</string>
+    <string name="updates_title">Updates</string>
+    <string name="updates_auto_title">Automatisch controleren</string>
+    <string name="updates_auto_description">Zoekt één keer per dag bij het openen van de app op GitHub naar een nieuwe versie</string>
+    <string name="updates_check">Nu controleren</string>
+    <string name="updates_checking">Controleren…</string>
+    <string name="updates_current">Je hebt de nieuwste versie.</string>
+    <string name="updates_none">Er is nog geen versie gepubliceerd.</string>
+    <string name="updates_failed">Controle mislukt. Controleer de internetverbinding.</string>
+    <string name="updates_available">Versie %1$s is beschikbaar.</string>
+    <string name="update_dialog_title">Update beschikbaar</string>
+    <string name="update_dialog_text">Eventone %1$s is beschikbaar. Je hebt versie %2$s.</string>
+    <string name="update_notes">Nieuw in deze versie</string>
+    <string name="update_download">Downloaden</string>
+    <string name="update_later">Later</string>
+    <string name="update_skip">Deze versie overslaan</string>
+    <string name="about_title">Over de app</string>
+    <string name="about_version">Versie %1$s</string>
+    <string name="about_license">Licentie: CC BY-NC-SA 4.0</string>
+    <string name="about_github">Bekijken op GitHub</string>
+    <string name="open_failed">Geen app gevonden om de link te openen.</string>
+</resources>

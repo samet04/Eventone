@@ -1,0 +1,196 @@
+<resources>
+    <string name="app_name">Eventone</string>
+
+    <string name="master_switch">Turn equalizer on or off</string>
+    <string name="status_off">Off</string>
+    <string name="status_starting">Starting …</string>
+    <string name="status_global">Active for all audio output</string>
+    <string name="status_sessions">Active only for registered apps</string>
+    <string name="status_unavailable">Audio effects are not available on this device</string>
+    <string name="master_on">On</string>
+    <string name="master_off">Off</string>
+
+    <string name="compare_original">A/B: Hear original</string>
+    <string name="undo">Undo</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="input_range">From %1$s to %2$s dB</string>
+
+    <string name="tab_sound">Sound</string>
+    <string name="tab_dynamics">Dynamics</string>
+    <string name="tab_space">Space</string>
+    <string name="tab_personal">Personal</string>
+
+    <string name="eq_title">Graphic Equalizer</string>
+    <string name="eq_reset">Reset</string>
+    <string name="eq_fader_description">Level at %1$s hertz</string>
+    <string name="eq_fader_reset">Reset to 0 dB</string>
+    <string name="eq_fader_input">Enter value</string>
+    <string name="eq_fader_hint">Double-tap resets a fader to 0 dB, long-press lets you enter a value.</string>
+    <string name="eq_graph_description">Overall frequency response of all sound effects</string>
+    <string name="eq_linked">Both channels</string>
+    <string name="eq_left">Left</string>
+    <string name="eq_right">Right</string>
+
+    <string name="spectrum">Spectrum</string>
+    <string name="spectrum_unavailable">Not available on this device</string>
+
+    <string name="preamp_title">Automatic pre-amp</string>
+    <string name="preamp_description">Lowers the level by the largest boost so nothing clips</string>
+    <string name="preamp_active">Current reduction: %1$s</string>
+
+    <string name="loudness_title">Equal Loudness</string>
+    <string name="loudness_description">Compensates for hearing at low volume (ISO 226)</string>
+    <string name="loudness_amount">Strength</string>
+    <string name="loudness_level">Volume %1$s, estimated listening level %2$d phon</string>
+
+    <string name="bass_title">Bass Booster</string>
+    <string name="bass_gain">Boost</string>
+    <string name="shelf_frequency">Corner frequency</string>
+
+    <string name="treble_title">Treble Booster</string>
+
+    <string name="dynamics_unsupported">This device does not support the multiband stage. Compressor, Dynamic Bass and Noise Gate have no effect.</string>
+    <string name="compressor_title">Compressor / Night mode</string>
+    <string name="compressor_description">Raises quiet passages and tames loud ones, e.g. for films with quiet dialogue</string>
+    <string name="compressor_limiter_hint">Without the limiter, the compressor may clip.</string>
+    <string name="dynamic_bass_title">Dynamic Bass</string>
+    <string name="dynamic_bass_description">Boosts quiet bass and pulls back loud bass so nothing booms</string>
+    <string name="gate_title">Noise Gate</string>
+    <string name="gate_description">Suppresses quiet hiss and hum below the threshold</string>
+
+    <string name="attenuator_title">Attenuator</string>
+    <string name="attenuator_description">Lowers the level before all other effects</string>
+    <string name="attenuator_amount">Reduction</string>
+
+    <string name="balance_title">Channel Balance</string>
+    <string name="balance_label">Balance</string>
+    <string name="balance_left">Left %1$s</string>
+    <string name="balance_right">Right %1$s</string>
+    <string name="balance_center">Center</string>
+
+    <string name="limiter_title">Limiter</string>
+    <string name="limiter_description">Limits peaks and prevents clipping</string>
+    <string name="limiter_threshold">Threshold</string>
+
+    <string name="session_note">This device does not allow %1$s for the whole output, only in apps that register their audio session (e.g. many music players). Currently registered: %2$d</string>
+    <string name="hall_title">Reverb</string>
+    <string name="hall_size">Room size</string>
+    <string name="hall_mix">Reverb amount</string>
+    <string name="room_room">Room</string>
+    <string name="room_hall">Hall</string>
+    <string name="room_plate">Plate</string>
+    <string name="room_cathedral">Church</string>
+    <string name="virtualizer_title">Surround</string>
+    <string name="virtualizer_description">Widens the stereo stage, best with headphones</string>
+
+    <string name="profiles_title">Device profiles</string>
+    <string name="profiles_description">Each output device keeps its own settings and switches automatically</string>
+    <string name="profiles_current">Current device: %1$s</string>
+    <string name="profiles_saved">Saved profiles</string>
+    <string name="device_speaker">Speaker</string>
+    <string name="device_wired">Wired headphones</string>
+    <string name="device_bluetooth">Bluetooth</string>
+    <string name="device_usb">USB audio</string>
+
+    <string name="correction_title">Headphone correction</string>
+    <string name="correction_description">Flattens the frequency response of your headphones</string>
+    <string name="correction_none">No correction loaded</string>
+    <string name="correction_loaded">Loaded: %1$s</string>
+    <string name="correction_pasted">Pasted correction</string>
+    <string name="correction_error">The file contains no readable filters.</string>
+    <string name="correction_open">Open file</string>
+    <string name="correction_paste">Paste text</string>
+    <string name="correction_apply">Apply</string>
+    <string name="correction_hint">Profiles for many headphones are available from the AutoEQ project (github.com/jaakkopasanen/AutoEq). Use the files “ParametricEQ.txt” or “GraphicEQ.txt”.</string>
+
+    <string name="hearing_title">Hearing profile</string>
+    <string name="hearing_description">Personal correction from a short hearing test</string>
+    <string name="hearing_none">No hearing test taken yet.</string>
+    <string name="hearing_start">Start hearing test</string>
+    <string name="hearing_repeat">Repeat hearing test</string>
+    <string name="hearing_result">Boost in dB</string>
+    <string name="hearing_intro">Put on your headphones, find a quiet place and set the volume as you would for normal listening. Do not change it during the test.\n\nYou will hear tones on each ear in turn. The result applies to these headphones and does not replace a hearing test by a doctor.</string>
+    <string name="hearing_step">%1$s · %2$s</string>
+    <string name="hearing_instruction">Set the slider so that you can just barely hear the pulsing tone.</string>
+    <string name="hearing_level">Test tone level</string>
+    <string name="hearing_begin">Start</string>
+    <string name="hearing_next">Next</string>
+    <string name="hearing_done">Done</string>
+    <string name="ear_left">Left ear</string>
+    <string name="ear_right">Right ear</string>
+    <string name="ear_left_short">L</string>
+    <string name="ear_right_short">R</string>
+
+    <string name="join_and">%1$s and %2$s</string>
+
+    <string name="appearance_title">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="dynamic_color_title">System colors (Material You)</string>
+    <string name="dynamic_color_description">Uses the colors of your wallpaper</string>
+    <string name="language_title">Language</string>
+    <string name="language_system">System language</string>
+    <string name="language_unsupported">On this Android version the app follows the system language.</string>
+
+    <string name="widget_description">Turns the equalizer on and off with one tap</string>
+
+    <string name="notification_channel">Eventone active</string>
+    <string name="notification_title">Eventone is active</string>
+    <string name="notification_turn_off">Turn off</string>
+
+    <string name="leveler_title">Volume leveler</string>
+    <string name="leveler_description">Evens out loudness differences between songs and videos, slowly so the dynamics within a song stay intact</string>
+    <string name="leveler_compressor_hint">The compressor is on and takes over this job.</string>
+    <string name="app_profiles_title">App profiles</string>
+    <string name="app_profiles_description">Apps you create a profile for get their own settings while they play</string>
+    <string name="app_profiles_access_hint">To see which app is playing, Android requires notification access. The app does not read notifications.</string>
+    <string name="app_profiles_grant">Grant access</string>
+    <string name="app_profiles_nothing_playing">Nothing is playing right now.</string>
+    <string name="app_profiles_playing">Playing now: %1$s</string>
+    <string name="app_profiles_create">Create profile for %1$s</string>
+    <string name="profiles_active">%1$s (active)</string>
+    <string name="backup_title">Backup</string>
+    <string name="backup_description">Saves all settings and profiles to a file, or restores them, e.g. on a new phone.</string>
+    <string name="backup_export">Export</string>
+    <string name="backup_import">Import</string>
+    <string name="backup_exported">Backup saved.</string>
+    <string name="backup_export_failed">The backup could not be saved.</string>
+    <string name="backup_imported">Backup restored.</string>
+    <string name="backup_import_failed">The file is not a valid backup.</string>
+    <string name="autoeq_search">Search AutoEQ</string>
+    <string name="autoeq_search_hint">Headphone model, e.g. HD 600</string>
+    <string name="autoeq_no_results">No headphones found.</string>
+    <string name="autoeq_count">Headphones available: %1$d. Type to search.</string>
+    <string name="autoeq_error">Download failed. Check the internet connection.</string>
+    <string name="autoeq_credit">Corrections from the AutoEQ project by Jaakko Pasanen (MIT license).</string>
+    <string name="autoeq_retry">Retry</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="back">Back</string>
+    <string name="general_title">General</string>
+    <string name="start_on_boot_title">Start with the phone</string>
+    <string name="start_on_boot_description">Restores the effects after a restart if they were on</string>
+    <string name="updates_title">Updates</string>
+    <string name="updates_auto_title">Check automatically</string>
+    <string name="updates_auto_description">Asks GitHub for a new version once a day when you open the app</string>
+    <string name="updates_check">Check now</string>
+    <string name="updates_checking">Checking…</string>
+    <string name="updates_current">You have the latest version.</string>
+    <string name="updates_none">No release has been published yet.</string>
+    <string name="updates_failed">The check failed. Check the internet connection.</string>
+    <string name="updates_available">Version %1$s is available.</string>
+    <string name="update_dialog_title">Update available</string>
+    <string name="update_dialog_text">Eventone %1$s is available. You have version %2$s.</string>
+    <string name="update_notes">What\'s new</string>
+    <string name="update_download">Download</string>
+    <string name="update_later">Later</string>
+    <string name="update_skip">Skip this version</string>
+    <string name="about_title">About</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_license">License: CC BY-NC-SA 4.0</string>
+    <string name="about_github">View on GitHub</string>
+    <string name="open_failed">No app found to open the link.</string>
+</resources>

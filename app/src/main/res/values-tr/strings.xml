@@ -1,0 +1,196 @@
+<resources>
+    <string name="app_name">Eventone</string>
+
+    <string name="master_switch">Ekolayzırı aç veya kapat</string>
+    <string name="status_off">Kapalı</string>
+    <string name="status_starting">Başlatılıyor …</string>
+    <string name="status_global">Tüm ses çıkışı için etkin</string>
+    <string name="status_sessions">Yalnızca kayıtlı uygulamalar için etkin</string>
+    <string name="status_unavailable">Ses efektleri bu cihazda kullanılamıyor</string>
+    <string name="master_on">Açık</string>
+    <string name="master_off">Kapalı</string>
+
+    <string name="compare_original">A/B: Orijinali dinle</string>
+    <string name="undo">Geri al</string>
+    <string name="ok">Tamam</string>
+    <string name="cancel">İptal</string>
+    <string name="delete">Sil</string>
+    <string name="input_range">%1$s ile %2$s dB arası</string>
+
+    <string name="tab_sound">Ses</string>
+    <string name="tab_dynamics">Dinamik</string>
+    <string name="tab_space">Mekan</string>
+    <string name="tab_personal">Kişisel</string>
+
+    <string name="eq_title">Grafik Equalizer</string>
+    <string name="eq_reset">Sıfırla</string>
+    <string name="eq_fader_description">%1$s hertz seviyesi</string>
+    <string name="eq_fader_reset">0 dB\'ye sıfırla</string>
+    <string name="eq_fader_input">Değer gir</string>
+    <string name="eq_fader_hint">Çift dokunmak kaydırıcıyı 0 dB\'ye sıfırlar, uzun basmak değer girmenizi sağlar.</string>
+    <string name="eq_graph_description">Tüm ses efektlerinin toplam frekans yanıtı</string>
+    <string name="eq_linked">Her iki kanal</string>
+    <string name="eq_left">Sol</string>
+    <string name="eq_right">Sağ</string>
+
+    <string name="spectrum">Spektrum</string>
+    <string name="spectrum_unavailable">Bu cihazda kullanılamıyor</string>
+
+    <string name="preamp_title">Otomatik Pre-Amp</string>
+    <string name="preamp_description">Hiçbir şey bozulmasın diye seviyeyi en büyük yükseltme kadar düşürür</string>
+    <string name="preamp_active">Mevcut azaltma: %1$s</string>
+
+    <string name="loudness_title">Equal Loudness</string>
+    <string name="loudness_description">Düşük ses seviyesindeki işitme farkını dengeler (ISO 226)</string>
+    <string name="loudness_amount">Şiddet</string>
+    <string name="loudness_level">Ses %1$s, tahmini dinleme seviyesi %2$d phon</string>
+
+    <string name="bass_title">Bass Booster</string>
+    <string name="bass_gain">Yükseltme</string>
+    <string name="shelf_frequency">Kesim frekansı</string>
+
+    <string name="treble_title">Treble Booster</string>
+
+    <string name="dynamics_unsupported">Bu cihaz çok bantlı aşamayı desteklemiyor. Kompresör, Dynamic Bass ve Noise Gate etkisizdir.</string>
+    <string name="compressor_title">Kompresör / Gece modu</string>
+    <string name="compressor_description">Sessiz bölümleri yükseltir, yüksek olanları bastırır; örneğin diyalogları kısık filmler için</string>
+    <string name="compressor_limiter_hint">Limiter olmadan kompresör ses bozulmasına yol açabilir.</string>
+    <string name="dynamic_bass_title">Dynamic Bass</string>
+    <string name="dynamic_bass_description">Sessiz bası güçlendirir, yüksek bası kısar; böylece gümbürdemez</string>
+    <string name="gate_title">Noise Gate</string>
+    <string name="gate_description">Eşiğin altındaki hafif cızırtı ve uğultuyu bastırır</string>
+
+    <string name="attenuator_title">Zayıflatıcı</string>
+    <string name="attenuator_description">Diğer tüm efektlerden önce seviyeyi düşürür</string>
+    <string name="attenuator_amount">Azaltma</string>
+
+    <string name="balance_title">Kanal dengesi</string>
+    <string name="balance_label">Denge</string>
+    <string name="balance_left">Sol %1$s</string>
+    <string name="balance_right">Sağ %1$s</string>
+    <string name="balance_center">Orta</string>
+
+    <string name="limiter_title">Limiter</string>
+    <string name="limiter_description">Tepe seviyeleri sınırlar ve bozulmayı önler</string>
+    <string name="limiter_threshold">Eşik</string>
+
+    <string name="session_note">Bu cihaz %1$s özelliğini tüm çıkış için değil, yalnızca ses oturumunu kaydeden uygulamalarda (ör. birçok müzik çalar) kullanmanıza izin verir. Şu an kayıtlı: %2$d</string>
+    <string name="hall_title">Yankı</string>
+    <string name="hall_size">Oda boyutu</string>
+    <string name="hall_mix">Yankı miktarı</string>
+    <string name="room_room">Oda</string>
+    <string name="room_hall">Salon</string>
+    <string name="room_plate">Plate</string>
+    <string name="room_cathedral">Kilise</string>
+    <string name="virtualizer_title">Surround</string>
+    <string name="virtualizer_description">Stereo alanını genişletir, en iyi kulaklıkla çalışır</string>
+
+    <string name="profiles_title">Cihaz profilleri</string>
+    <string name="profiles_description">Her çıkış cihazı kendi ayarlarını korur ve otomatik olarak değişir</string>
+    <string name="profiles_current">Mevcut cihaz: %1$s</string>
+    <string name="profiles_saved">Kayıtlı profiller</string>
+    <string name="device_speaker">Hoparlör</string>
+    <string name="device_wired">Kablolu kulaklık</string>
+    <string name="device_bluetooth">Bluetooth</string>
+    <string name="device_usb">USB ses</string>
+
+    <string name="correction_title">Kulaklık düzeltmesi</string>
+    <string name="correction_description">Kulaklığının frekans yanıtını düzleştirir</string>
+    <string name="correction_none">Düzeltme yüklenmedi</string>
+    <string name="correction_loaded">Yüklendi: %1$s</string>
+    <string name="correction_pasted">Yapıştırılan düzeltme</string>
+    <string name="correction_error">Dosyada okunabilir filtre yok.</string>
+    <string name="correction_open">Dosya aç</string>
+    <string name="correction_paste">Metin yapıştır</string>
+    <string name="correction_apply">Uygula</string>
+    <string name="correction_hint">Birçok kulaklık için profiller AutoEQ projesinde bulunur (github.com/jaakkopasanen/AutoEq). “ParametricEQ.txt” veya “GraphicEQ.txt” dosyalarını kullan.</string>
+
+    <string name="hearing_title">İşitme profili</string>
+    <string name="hearing_description">Kısa bir işitme testinden kişisel düzeltme</string>
+    <string name="hearing_none">Henüz işitme testi yapılmadı.</string>
+    <string name="hearing_start">İşitme testini başlat</string>
+    <string name="hearing_repeat">İşitme testini tekrarla</string>
+    <string name="hearing_result">dB cinsinden yükseltme</string>
+    <string name="hearing_intro">Kulaklığını tak, sessiz bir yer bul ve sesi normal dinlediğin gibi ayarla. Test sırasında değiştirme.\n\nSırayla her kulakta sesler duyacaksın. Sonuç bu kulaklık için geçerlidir ve doktor tarafından yapılan işitme testinin yerini tutmaz.</string>
+    <string name="hearing_step">%1$s · %2$s</string>
+    <string name="hearing_instruction">Kaydırıcıyı, titreşimli sesi zar zor duyacağın şekilde ayarla.</string>
+    <string name="hearing_level">Test sesi seviyesi</string>
+    <string name="hearing_begin">Başla</string>
+    <string name="hearing_next">İleri</string>
+    <string name="hearing_done">Bitti</string>
+    <string name="ear_left">Sol kulak</string>
+    <string name="ear_right">Sağ kulak</string>
+    <string name="ear_left_short">S</string>
+    <string name="ear_right_short">S</string>
+
+    <string name="join_and">%1$s ve %2$s</string>
+
+    <string name="appearance_title">Görünüm</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="dynamic_color_title">Sistem renkleri (Material You)</string>
+    <string name="dynamic_color_description">Duvar kağıdının renklerini kullanır</string>
+    <string name="language_title">Dil</string>
+    <string name="language_system">Sistem dili</string>
+    <string name="language_unsupported">Bu Android sürümünde uygulama sistem dilini kullanır.</string>
+
+    <string name="widget_description">Ekolayzırı tek dokunuşla açar ve kapatır</string>
+
+    <string name="notification_channel">Eventone etkin</string>
+    <string name="notification_title">Eventone etkin</string>
+    <string name="notification_turn_off">Kapat</string>
+
+    <string name="leveler_title">Ses seviyesi dengeleyici</string>
+    <string name="leveler_description">Şarkılar ve videolar arasındaki ses seviyesi farklarını yavaşça dengeler, böylece şarkı içindeki dinamik korunur</string>
+    <string name="leveler_compressor_hint">Kompresör açık ve bu görevi üstleniyor.</string>
+    <string name="app_profiles_title">Uygulama profilleri</string>
+    <string name="app_profiles_description">Profil oluşturduğun uygulamalar çalarken kendi ayarlarını kullanır</string>
+    <string name="app_profiles_access_hint">Hangi uygulamanın çaldığını görmek için Android bildirim erişimi ister. Uygulama bildirimleri okumaz.</string>
+    <string name="app_profiles_grant">Erişim ver</string>
+    <string name="app_profiles_nothing_playing">Şu anda hiçbir şey çalmıyor.</string>
+    <string name="app_profiles_playing">Şu an çalıyor: %1$s</string>
+    <string name="app_profiles_create">%1$s için profil oluştur</string>
+    <string name="profiles_active">%1$s (etkin)</string>
+    <string name="backup_title">Yedekleme</string>
+    <string name="backup_description">Tüm ayarları ve profilleri bir dosyaya kaydeder veya geri yükler, örn. yeni bir telefonda.</string>
+    <string name="backup_export">Dışa aktar</string>
+    <string name="backup_import">İçe aktar</string>
+    <string name="backup_exported">Yedek kaydedildi.</string>
+    <string name="backup_export_failed">Yedek kaydedilemedi.</string>
+    <string name="backup_imported">Yedek geri yüklendi.</string>
+    <string name="backup_import_failed">Dosya geçerli bir yedek değil.</string>
+    <string name="autoeq_search">AutoEQ\'da ara</string>
+    <string name="autoeq_search_hint">Kulaklık modeli, örn. HD 600</string>
+    <string name="autoeq_no_results">Kulaklık bulunamadı.</string>
+    <string name="autoeq_count">Mevcut kulaklık: %1$d. Aramak için yaz.</string>
+    <string name="autoeq_error">İndirme başarısız. İnternet bağlantısını kontrol et.</string>
+    <string name="autoeq_credit">Düzeltmeler Jaakko Pasanen\'in AutoEQ projesinden (MIT lisansı).</string>
+    <string name="autoeq_retry">Tekrar dene</string>
+
+    <string name="settings_title">Ayarlar</string>
+    <string name="back">Geri</string>
+    <string name="general_title">Genel</string>
+    <string name="start_on_boot_title">Telefonla birlikte başlat</string>
+    <string name="start_on_boot_description">Açıksa efektleri yeniden başlatmadan sonra geri yükler</string>
+    <string name="updates_title">Güncellemeler</string>
+    <string name="updates_auto_title">Otomatik denetle</string>
+    <string name="updates_auto_description">Uygulamayı açtığında günde bir kez GitHub\'da yeni sürüm arar</string>
+    <string name="updates_check">Şimdi denetle</string>
+    <string name="updates_checking">Denetleniyor…</string>
+    <string name="updates_current">En son sürümü kullanıyorsun.</string>
+    <string name="updates_none">Henüz bir sürüm yayınlanmadı.</string>
+    <string name="updates_failed">Denetleme başarısız. İnternet bağlantısını kontrol et.</string>
+    <string name="updates_available">%1$s sürümü mevcut.</string>
+    <string name="update_dialog_title">Güncelleme mevcut</string>
+    <string name="update_dialog_text">Eventone %1$s mevcut. Sendeki sürüm: %2$s.</string>
+    <string name="update_notes">Yenilikler</string>
+    <string name="update_download">İndir</string>
+    <string name="update_later">Daha sonra</string>
+    <string name="update_skip">Bu sürümü atla</string>
+    <string name="about_title">Hakkında</string>
+    <string name="about_version">Sürüm %1$s</string>
+    <string name="about_license">Lisans: CC BY-NC-SA 4.0</string>
+    <string name="about_github">GitHub\'da görüntüle</string>
+    <string name="open_failed">Bağlantıyı açacak uygulama bulunamadı.</string>
+</resources>
