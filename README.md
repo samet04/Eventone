@@ -43,7 +43,7 @@ support it.
   of about 8,800 headphones in the app, or load a `ParametricEQ.txt` / `GraphicEQ.txt` file
 - Hearing profile from a short hearing test
 - Device profiles: every output device (speaker, wired, Bluetooth, USB) keeps its own settings
-- App profiles: apps get their own settings while they play
+- App profiles: apps that announce their playback, as many music players do, get their own settings
 - Backup and restore of all settings and profiles as a JSON file
 
 **Everywhere**
@@ -104,7 +104,9 @@ including the hearing profile, to the user's Google account.
 | `RECEIVE_BOOT_COMPLETED` | Restore the effects after a restart if they were on |
 | `RECORD_AUDIO` | Only for the optional spectrum analyzer, requested when it is turned on. Android requires it to analyze the output; nothing is recorded or stored |
 | `INTERNET` | AutoEQ search: downloads the headphone list and the chosen correction from `raw.githubusercontent.com`. Update check: asks `api.github.com` for the latest release, at most once a day when the app is opened; can be turned off in the settings |
-| Notification access (optional) | Only for app profiles. Android reveals which app is playing media only to notification listeners. The app does not read, store or change notifications |
+
+App profiles deliberately do without notification access. It would reveal the playing app more
+reliably, but Google Play Protect blocks apps from outside the Play Store that declare it.
 
 ## License
 

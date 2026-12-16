@@ -146,10 +146,9 @@
     <string name="leveler_compressor_hint">Le compresseur est activé et se charge de cette tâche.</string>
     <string name="app_profiles_title">Profils d\'applis</string>
     <string name="app_profiles_description">Les applis pour lesquelles vous créez un profil ont leurs propres réglages pendant la lecture</string>
-    <string name="app_profiles_access_hint">Pour savoir quelle appli joue, Android exige l\'accès aux notifications. L\'appli ne lit pas les notifications.</string>
-    <string name="app_profiles_grant">Autoriser l\'accès</string>
-    <string name="app_profiles_nothing_playing">Aucune lecture en cours.</string>
-    <string name="app_profiles_playing">En lecture : %1$s</string>
+    <string name="app_profiles_hint">Détecte les applis qui signalent leur lecture, comme de nombreux lecteurs de musique. Si une appli manque, relancez sa lecture pendant qu\'Eventone est activé. Certaines applis, souvent les navigateurs et les applis vidéo, ne peuvent pas être détectées.</string>
+    <string name="app_profiles_nothing_playing">Aucune appli détectée pour l\'instant.</string>
+    <string name="app_profiles_playing">Dernière détectée : %1$s</string>
     <string name="app_profiles_create">Créer un profil pour %1$s</string>
     <string name="profiles_active">%1$s (actif)</string>
     <string name="backup_title">Sauvegarde</string>

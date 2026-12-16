@@ -87,7 +87,6 @@ class MainActivity : ComponentActivity() {
             val canUndo by repository.canUndo.collectAsState()
             val profilesEnabled by repository.profilesEnabled.collectAsState()
             val appProfilesEnabled by repository.appProfilesEnabled.collectAsState()
-            val mediaAccess by repository.mediaAccess.collectAsState()
             val playingApp by repository.playingApp.collectAsState()
             val activeProfile by repository.activeProfile.collectAsState()
             val device by repository.device.collectAsState()
@@ -123,7 +122,6 @@ class MainActivity : ComponentActivity() {
                         canUndo = canUndo,
                         profilesEnabled = profilesEnabled,
                         appProfilesEnabled = appProfilesEnabled,
-                        mediaAccess = mediaAccess,
                         playingApp = playingApp,
                         device = device,
                         profiles = profiles,
@@ -155,8 +153,6 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         foreground = true
-        // The user may have granted notification access in the system settings meanwhile.
-        repository.refreshMediaAccess()
         updates.checkAutomatically()
     }
 

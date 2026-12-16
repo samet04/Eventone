@@ -44,8 +44,12 @@ class EqualizerService : Service() {
             val session = intent.getIntExtra(AudioEffect.EXTRA_AUDIO_SESSION, AudioManager.ERROR)
             if (session == AudioManager.ERROR) return
             when (intent.action) {
-                AudioEffect.ACTION_OPEN_AUDIO_EFFECT_CONTROL_SESSION ->
+                AudioEffect.ACTION_OPEN_AUDIO_EFFECT_CONTROL_SESSION -> {
+                    intent.getStringExtra(AudioEffect.EXTRA_PACKAGE_NAME)
+                        ?.takeIf { it.isNotBlank() }
+                        ?.let(repository::onPlaybackAnnounced)
                     scope.launch { engine.openSession(session) }
+                }
 
                 AudioEffect.ACTION_CLOSE_AUDIO_EFFECT_CONTROL_SESSION ->
                     scope.launch { engine.closeSession(session) }

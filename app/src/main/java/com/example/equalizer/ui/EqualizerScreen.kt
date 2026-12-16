@@ -77,8 +77,7 @@ data class ScreenState(
     val canUndo: Boolean,
     val profilesEnabled: Boolean,
     val appProfilesEnabled: Boolean,
-    /** Whether notification access reveals the playing app. */
-    val mediaAccess: Boolean,
+    /** Package of the app that last announced its playback. */
     val playingApp: String?,
     val device: Profile,
     val profiles: List<Profile>,
@@ -474,7 +473,7 @@ internal fun SwitchRow(
             .toggleable(checked, role = Role.Switch, onValueChange = onCheckedChange)
             .padding(vertical = 8.dp),
     ) {
-        Column(Modifier.weight(1f)) {
+        Column(Modifier.weight(1f).padding(end = 12.dp)) {
             Text(title, style = MaterialTheme.typography.bodyMedium)
             Text(
                 text = description,

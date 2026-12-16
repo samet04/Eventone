@@ -69,14 +69,8 @@ class SettingsRepository(private val context: Context) {
     /** Whether apps with a profile get their own settings while they play. */
     val appProfilesEnabled: StateFlow<Boolean> = _appProfilesEnabled.asStateFlow()
 
-    private val mediaWatcher = MediaWatcher(context) { app -> _playingApp.value = app; reevaluate() }
-
-    private val _mediaAccess = MutableStateFlow(mediaWatcher.hasAccess())
-    /** Whether the user granted the notification access that reveals the playing app. */
-    val mediaAccess: StateFlow<Boolean> = _mediaAccess.asStateFlow()
-
     private val _playingApp = MutableStateFlow<String?>(null)
-    /** Package of the app that plays or last played media, while app profiles are on. */
+    /** Package of the app that last announced its playback; see [onPlaybackAnnounced]. */
     val playingApp: StateFlow<String?> = _playingApp.asStateFlow()
 
     private val _themeMode = MutableStateFlow(readThemeMode())
@@ -124,7 +118,6 @@ class SettingsRepository(private val context: Context) {
         )
         activate(activeKey())
         saveChanges()
-        updateMediaWatcher()
     }
 
     fun update(transform: (AudioSettings) -> AudioSettings) {
@@ -195,18 +188,20 @@ class SettingsRepository(private val context: Context) {
     fun setAppProfilesEnabled(enabled: Boolean) {
         prefs.edit { putBoolean(KEY_APP_PROFILES, enabled) }
         _appProfilesEnabled.value = enabled
-        updateMediaWatcher()
         reevaluate()
     }
 
-    /** Called when notification access may have changed. Main thread only. */
-    fun refreshMediaAccess() {
-        _mediaAccess.value = mediaWatcher.hasAccess()
-        updateMediaWatcher()
-    }
-
-    private fun updateMediaWatcher() {
-        if (_appProfilesEnabled.value && _mediaAccess.value) mediaWatcher.start() else mediaWatcher.stop()
+    /**
+     * Called when a player opens an audio session for effects. Not every app announces this, but
+     * knowing the playing app for certain takes notification access, and Play Protect blocks
+     * apps from outside the Play Store that merely declare it.
+     *
+     * The app stays the current one until another announces itself, so that pausing does not
+     * switch profiles.
+     */
+    fun onPlaybackAnnounced(packageName: String) {
+        _playingApp.value = packageName
+        reevaluate()
     }
 
     /** Creates a profile for [packageName] from the current settings; it becomes active. */
@@ -350,7 +345,6 @@ class SettingsRepository(private val context: Context) {
         _settings.update { restored.copy(enabled = it.enabled) }
         clearHistory()
         activate(activeKey())
-        updateMediaWatcher()
         true
     }
 

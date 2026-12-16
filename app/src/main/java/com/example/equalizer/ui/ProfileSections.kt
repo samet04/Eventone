@@ -1,10 +1,6 @@
 package com.example.equalizer.ui
 
-import android.content.ActivityNotFoundException
-import android.content.Context
-import android.content.Intent
 import android.content.pm.PackageManager
-import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -58,19 +54,7 @@ internal fun AppProfilesSection(state: ScreenState, actions: ScreenActions) {
         onCheckedChange = actions.onAppProfilesEnabledChange,
         dimWhenOff = false,
     ) {
-        if (!state.mediaAccess) {
-            Text(
-                text = stringResource(R.string.app_profiles_access_hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            OutlinedButton(
-                onClick = { openNotificationAccessSettings(context) },
-                modifier = Modifier.padding(top = 4.dp),
-            ) {
-                Text(stringResource(R.string.app_profiles_grant))
-            }
-        } else if (state.appProfilesEnabled) {
+        if (state.appProfilesEnabled) {
             val playing = state.playingApp
             Text(
                 text = if (playing == null) {
@@ -88,6 +72,12 @@ internal fun AppProfilesSection(state: ScreenState, actions: ScreenActions) {
                     Text(stringResource(R.string.app_profiles_create, appLabel(playing)))
                 }
             }
+            Text(
+                text = stringResource(R.string.app_profiles_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 4.dp),
+            )
         }
         ProfileList(profiles = appProfiles, state = state, actions = actions, canDelete = { true })
     }
@@ -165,15 +155,5 @@ private fun appLabel(packageName: String): String {
         } catch (_: PackageManager.NameNotFoundException) {
             packageName
         }
-    }
-}
-
-private fun openNotificationAccessSettings(context: Context) {
-    val intent = Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
-        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    try {
-        context.startActivity(intent)
-    } catch (_: ActivityNotFoundException) {
-        context.startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 }

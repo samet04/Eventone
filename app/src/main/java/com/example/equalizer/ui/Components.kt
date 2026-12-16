@@ -98,7 +98,7 @@ fun Section(
                     .toggleable(checked, role = Role.Switch, onValueChange = onCheckedChange)
                     .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 8.dp),
             ) {
-                SectionTitle(title, description, Modifier.weight(1f))
+                SectionTitle(title, description, Modifier.weight(1f).padding(end = 12.dp))
                 Switch(checked = checked, onCheckedChange = null)
             }
             Column(

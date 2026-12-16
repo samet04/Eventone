@@ -146,10 +146,9 @@
     <string name="leveler_compressor_hint">O compressor está ativado e assume essa tarefa.</string>
     <string name="app_profiles_title">Perfis de apps</string>
     <string name="app_profiles_description">Apps para os quais você cria um perfil usam configurações próprias durante a reprodução</string>
-    <string name="app_profiles_access_hint">Para saber qual app está tocando, o Android exige acesso às notificações. O app não lê notificações.</string>
-    <string name="app_profiles_grant">Conceder acesso</string>
-    <string name="app_profiles_nothing_playing">Nada está tocando agora.</string>
-    <string name="app_profiles_playing">Tocando agora: %1$s</string>
+    <string name="app_profiles_hint">Detecta apps que anunciam a reprodução, como muitos players de música. Se faltar um app, reinicie a reprodução dele com o Eventone ativado. Alguns apps, muitas vezes navegadores e apps de vídeo, não podem ser detectados.</string>
+    <string name="app_profiles_nothing_playing">Nenhum app detectado ainda.</string>
+    <string name="app_profiles_playing">Último detectado: %1$s</string>
     <string name="app_profiles_create">Criar perfil para %1$s</string>
     <string name="profiles_active">%1$s (ativo)</string>
     <string name="backup_title">Backup</string>

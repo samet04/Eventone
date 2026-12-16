@@ -146,10 +146,9 @@
     <string name="leveler_compressor_hint">Kompresor jest włączony i przejmuje to zadanie.</string>
     <string name="app_profiles_title">Profile aplikacji</string>
     <string name="app_profiles_description">Aplikacje, dla których utworzysz profil, mają własne ustawienia podczas odtwarzania</string>
-    <string name="app_profiles_access_hint">Aby wiedzieć, która aplikacja odtwarza dźwięk, Android wymaga dostępu do powiadomień. Aplikacja nie czyta powiadomień.</string>
-    <string name="app_profiles_grant">Przyznaj dostęp</string>
-    <string name="app_profiles_nothing_playing">Nic nie jest teraz odtwarzane.</string>
-    <string name="app_profiles_playing">Teraz odtwarza: %1$s</string>
+    <string name="app_profiles_hint">Wykrywa aplikacje, które zgłaszają odtwarzanie, jak wiele odtwarzaczy muzyki. Jeśli brakuje aplikacji, uruchom w niej odtwarzanie ponownie przy włączonym Eventone. Niektórych aplikacji, często przeglądarek i aplikacji wideo, nie da się wykryć.</string>
+    <string name="app_profiles_nothing_playing">Nie wykryto jeszcze żadnej aplikacji.</string>
+    <string name="app_profiles_playing">Ostatnio wykryta: %1$s</string>
     <string name="app_profiles_create">Utwórz profil dla %1$s</string>
     <string name="profiles_active">%1$s (aktywny)</string>
     <string name="backup_title">Kopia zapasowa</string>

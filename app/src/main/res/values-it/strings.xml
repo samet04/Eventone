@@ -146,10 +146,9 @@
     <string name="leveler_compressor_hint">Il compressore è attivo e svolge questo compito.</string>
     <string name="app_profiles_title">Profili app</string>
     <string name="app_profiles_description">Le app per cui crei un profilo usano impostazioni proprie durante la riproduzione</string>
-    <string name="app_profiles_access_hint">Per sapere quale app è in riproduzione, Android richiede l\'accesso alle notifiche. L\'app non legge le notifiche.</string>
-    <string name="app_profiles_grant">Concedi accesso</string>
-    <string name="app_profiles_nothing_playing">Nessuna riproduzione in corso.</string>
-    <string name="app_profiles_playing">In riproduzione: %1$s</string>
+    <string name="app_profiles_hint">Rileva le app che segnalano la riproduzione, come molti lettori musicali. Se manca un\'app, riavvia la sua riproduzione con Eventone attivo. Alcune app, spesso browser e app video, non possono essere rilevate.</string>
+    <string name="app_profiles_nothing_playing">Nessuna app ancora rilevata.</string>
+    <string name="app_profiles_playing">Ultima rilevata: %1$s</string>
     <string name="app_profiles_create">Crea profilo per %1$s</string>
     <string name="profiles_active">%1$s (attivo)</string>
     <string name="backup_title">Backup</string>

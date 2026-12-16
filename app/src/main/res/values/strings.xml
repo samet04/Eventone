@@ -146,10 +146,9 @@
     <string name="leveler_compressor_hint">The compressor is on and takes over this job.</string>
     <string name="app_profiles_title">App profiles</string>
     <string name="app_profiles_description">Apps you create a profile for get their own settings while they play</string>
-    <string name="app_profiles_access_hint">To see which app is playing, Android requires notification access. The app does not read notifications.</string>
-    <string name="app_profiles_grant">Grant access</string>
-    <string name="app_profiles_nothing_playing">Nothing is playing right now.</string>
-    <string name="app_profiles_playing">Playing now: %1$s</string>
+    <string name="app_profiles_hint">Detects apps that announce their playback, as many music players do. If an app is missing, restart its playback with Eventone turned on. Some apps, often browsers and video apps, cannot be detected.</string>
+    <string name="app_profiles_nothing_playing">No app detected yet.</string>
+    <string name="app_profiles_playing">Last detected: %1$s</string>
     <string name="app_profiles_create">Create profile for %1$s</string>
     <string name="profiles_active">%1$s (active)</string>
     <string name="backup_title">Backup</string>

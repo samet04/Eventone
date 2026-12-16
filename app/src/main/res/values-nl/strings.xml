@@ -146,10 +146,9 @@
     <string name="leveler_compressor_hint">De compressor staat aan en neemt deze taak over.</string>
     <string name="app_profiles_title">App-profielen</string>
     <string name="app_profiles_description">Apps waarvoor je een profiel maakt, krijgen tijdens het afspelen eigen instellingen</string>
-    <string name="app_profiles_access_hint">Om te zien welke app afspeelt, vereist Android toegang tot meldingen. De app leest geen meldingen.</string>
-    <string name="app_profiles_grant">Toegang verlenen</string>
-    <string name="app_profiles_nothing_playing">Er wordt nu niets afgespeeld.</string>
-    <string name="app_profiles_playing">Speelt nu: %1$s</string>
+    <string name="app_profiles_hint">Herkent apps die hun weergave melden, zoals veel muziekspelers. Ontbreekt een app, start het afspelen dan opnieuw terwijl Eventone aan staat. Sommige apps, vaak browsers en video-apps, kunnen niet worden herkend.</string>
+    <string name="app_profiles_nothing_playing">Nog geen app herkend.</string>
+    <string name="app_profiles_playing">Laatst herkend: %1$s</string>
     <string name="app_profiles_create">Profiel maken voor %1$s</string>
     <string name="profiles_active">%1$s (actief)</string>
     <string name="backup_title">Back-up</string>

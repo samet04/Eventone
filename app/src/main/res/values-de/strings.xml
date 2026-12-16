@@ -146,10 +146,9 @@
     <string name="leveler_compressor_hint">Der Kompressor ist an und übernimmt diese Aufgabe.</string>
     <string name="app_profiles_title">App-Profile</string>
     <string name="app_profiles_description">Apps, für die du ein Profil anlegst, bekommen beim Abspielen eigene Einstellungen</string>
-    <string name="app_profiles_access_hint">Um zu sehen, welche App gerade spielt, verlangt Android Zugriff auf Benachrichtigungen. Die App liest keine Benachrichtigungen.</string>
-    <string name="app_profiles_grant">Zugriff erlauben</string>
-    <string name="app_profiles_nothing_playing">Gerade wird nichts abgespielt.</string>
-    <string name="app_profiles_playing">Spielt gerade: %1$s</string>
+    <string name="app_profiles_hint">Erkennt Apps, die ihre Wiedergabe melden, wie viele Musik-Player. Fehlt eine App, starte ihre Wiedergabe neu, während Eventone an ist. Manche Apps, oft Browser und Video-Apps, lassen sich nicht erkennen.</string>
+    <string name="app_profiles_nothing_playing">Noch keine App erkannt.</string>
+    <string name="app_profiles_playing">Zuletzt erkannt: %1$s</string>
     <string name="app_profiles_create">Profil für %1$s anlegen</string>
     <string name="profiles_active">%1$s (aktiv)</string>
     <string name="backup_title">Sicherung</string>
