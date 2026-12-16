@@ -20,7 +20,7 @@ android {
         minSdk = 28 // android.media.audiofx.DynamicsProcessing
         targetSdk = 37
         versionCode = 2
-        versionName = "1.0.1"
+        versionName = "1.1"
 
         buildConfigField("String", "GITHUB_REPOSITORY", "\"$githubRepository\"")
 
