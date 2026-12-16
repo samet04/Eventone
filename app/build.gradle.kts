@@ -19,7 +19,7 @@ android {
         applicationId = "com.ossbsa.eventone"
         minSdk = 28 // android.media.audiofx.DynamicsProcessing
         targetSdk = 37
-        versionCode = 2
+        versionCode = 3
         versionName = "1.1"
 
         buildConfigField("String", "GITHUB_REPOSITORY", "\"$githubRepository\"")
