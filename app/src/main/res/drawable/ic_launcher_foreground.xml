@@ -3,10 +3,11 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- Three sliders that form an E. -->
     <path
-        android:fillColor="#3A3F47"
-        android:pathData="M36,34h4v40h-4zM52,34h4v40h-4zM68,34h4v40h-4z" />
+        android:fillColor="#C3CEF6"
+        android:pathData="M37,33h34a5,5 0,0 1,0 10h-34a5,5 0,0 1,0 -10zM37,49h15a5,5 0,0 1,0 10h-15a5,5 0,0 1,0 -10zM37,65h34a5,5 0,0 1,0 10h-34a5,5 0,0 1,0 -10z" />
     <path
         android:fillColor="#FFB547"
-        android:pathData="M31,55a2,2 0,0 1,2 -2h10a2,2 0,0 1,2 2v3a2,2 0,0 1,-2 2h-10a2,2 0,0 1,-2 -2zM47,41a2,2 0,0 1,2 -2h10a2,2 0,0 1,2 2v3a2,2 0,0 1,-2 2h-10a2,2 0,0 1,-2 -2zM63,62a2,2 0,0 1,2 -2h10a2,2 0,0 1,2 2v3a2,2 0,0 1,-2 2h-10a2,2 0,0 1,-2 -2z" />
+        android:pathData="M63,54a6.5,6.5 0,1 1,13 0a6.5,6.5 0,1 1,-13 0z" />
 </vector>

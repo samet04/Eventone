@@ -1,8 +1,23 @@
+<p align="center">
+  <img src="docs/images/hero.png" alt="Eventone, a system-wide equalizer for Android, in light and dark theme">
+</p>
+
 # Eventone
 
 Eventone is a system-wide equalizer and sound processor for Android. It works with every app that plays
 audio – music players, video apps, browsers, games – without root and without the apps having to
 support it.
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/images/sound.png" width="32%" alt="Graphic equalizer">
+  <img src="docs/images/dynamics.png" width="32%" alt="Dynamics">
+  <img src="docs/images/space.png" width="32%" alt="Reverb and surround">
+  <img src="docs/images/personal.png" width="32%" alt="Device and app profiles">
+  <img src="docs/images/autoeq.png" width="32%" alt="AutoEQ headphone search">
+  <img src="docs/images/settings.png" width="32%" alt="Settings">
+</p>
 
 ## Features
 
