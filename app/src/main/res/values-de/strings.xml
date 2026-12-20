@@ -131,6 +131,9 @@
     <string name="theme_dark">Dunkel</string>
     <string name="dynamic_color_title">Systemfarben (Material You)</string>
     <string name="dynamic_color_description">Übernimmt die Farben deines Hintergrundbilds</string>
+    <string name="liquid_glass_title">Liquid Glass</string>
+    <string name="liquid_glass_description">Durchscheinende Flächen und Regler; die schwebende Leiste bricht, was darunter durchscrollt</string>
+    <string name="liquid_glass_description_simple">Durchscheinende Flächen und Regler</string>
     <string name="language_title">Sprache</string>
     <string name="language_system">Systemsprache</string>
     <string name="language_unsupported">Auf dieser Android-Version folgt die App der Systemsprache.</string>

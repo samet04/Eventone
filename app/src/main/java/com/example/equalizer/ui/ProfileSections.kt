@@ -7,9 +7,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -65,7 +63,7 @@ internal fun AppProfilesSection(state: ScreenState, actions: ScreenActions) {
                 style = MaterialTheme.typography.bodyMedium,
             )
             if (playing != null && appProfiles.none { it.name == playing }) {
-                OutlinedButton(
+                AppOutlinedButton(
                     onClick = { actions.onCreateAppProfile(playing) },
                     modifier = Modifier.padding(top = 4.dp),
                 ) {
@@ -110,7 +108,7 @@ private fun ProfileList(
                 color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.weight(1f),
             )
-            TextButton(onClick = { actions.onDeleteProfile(profile.key) }, enabled = canDelete(profile)) {
+            AppTextButton(onClick = { actions.onDeleteProfile(profile.key) }, enabled = canDelete(profile)) {
                 Text(stringResource(R.string.delete))
             }
         }
@@ -129,8 +127,8 @@ internal fun BackupSection(actions: ScreenActions) {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.padding(top = 8.dp),
         ) {
-            OutlinedButton(onClick = actions.onExportBackup) { Text(stringResource(R.string.backup_export)) }
-            OutlinedButton(onClick = actions.onImportBackup) { Text(stringResource(R.string.backup_import)) }
+            AppOutlinedButton(onClick = actions.onExportBackup) { Text(stringResource(R.string.backup_export)) }
+            AppOutlinedButton(onClick = actions.onImportBackup) { Text(stringResource(R.string.backup_import)) }
         }
     }
 }

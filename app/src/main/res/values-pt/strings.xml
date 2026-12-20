@@ -131,6 +131,9 @@
     <string name="theme_dark">Escuro</string>
     <string name="dynamic_color_title">Cores do sistema (Material You)</string>
     <string name="dynamic_color_description">Usa as cores do seu papel de parede</string>
+    <string name="liquid_glass_title">Liquid Glass</string>
+    <string name="liquid_glass_description">Superfícies e controles translúcidos; a barra flutuante refrata o que passa por baixo</string>
+    <string name="liquid_glass_description_simple">Superfícies e controles translúcidos</string>
     <string name="language_title">Idioma</string>
     <string name="language_system">Idioma do sistema</string>
     <string name="language_unsupported">Nesta versão do Android, o app segue o idioma do sistema.</string>

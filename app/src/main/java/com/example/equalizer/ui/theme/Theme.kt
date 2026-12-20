@@ -7,7 +7,11 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
+import com.example.equalizer.ui.GlassStyle
+import com.example.equalizer.ui.LocalGlass
 
 private val DarkScheme = darkColorScheme(
     primary = Amber,
@@ -60,6 +64,7 @@ val supportsDynamicColor get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 fun EqualizerTheme(
     darkTheme: Boolean,
     dynamicColor: Boolean,
+    liquidGlass: Boolean,
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
@@ -70,9 +75,19 @@ fun EqualizerTheme(
         darkTheme -> DarkScheme
         else -> LightScheme
     }
+    val glass = remember(colorScheme, darkTheme, liquidGlass) {
+        if (liquidGlass) GlassStyle(colorScheme, darkTheme) else null
+    }
     MaterialTheme(
-        colorScheme = colorScheme,
+        // Lines and secondary text must stay readable over the changing colors behind the glass.
+        colorScheme = if (glass == null) colorScheme else colorScheme.copy(
+            primary = glass.accent,
+            onPrimary = glass.onAccent,
+            outlineVariant = colorScheme.onSurface.copy(alpha = 0.28f),
+            onSurfaceVariant = colorScheme.onSurface.copy(alpha = 0.82f),
+        ),
         typography = Typography,
-        content = content,
-    )
+    ) {
+        CompositionLocalProvider(LocalGlass provides glass, content = content)
+    }
 }

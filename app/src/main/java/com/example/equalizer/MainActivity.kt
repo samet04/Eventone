@@ -26,6 +26,7 @@ import androidx.core.net.toUri
 import androidx.lifecycle.lifecycleScope
 import com.example.equalizer.audio.EqualizerService
 import com.example.equalizer.data.ThemeMode
+import com.example.equalizer.ui.DesignTransitionHost
 import com.example.equalizer.ui.EqualizerScreen
 import com.example.equalizer.ui.ScreenActions
 import com.example.equalizer.ui.ScreenState
@@ -74,6 +75,7 @@ class MainActivity : ComponentActivity() {
             onImportBackup = { importBackup.launch(arrayOf(BACKUP_MIME, "text/plain", "*/*")) },
             onThemeModeChange = repository::setThemeMode,
             onDynamicColorChange = repository::setDynamicColor,
+            onLiquidGlassChange = repository::setLiquidGlass,
             onStartOnBootChange = repository::setStartOnBoot,
             onAutomaticUpdateCheckChange = updates::setAutomatic,
             onCheckForUpdate = updates::checkNow,
@@ -93,6 +95,7 @@ class MainActivity : ComponentActivity() {
             val profiles by repository.profiles.collectAsState()
             val themeMode by repository.themeMode.collectAsState()
             val dynamicColor by repository.dynamicColor.collectAsState()
+            val liquidGlass by repository.liquidGlass.collectAsState()
             val startOnBoot by repository.startOnBoot.collectAsState()
             val automaticUpdateCheck by updates.automatic.collectAsState()
             val updateStatus by updates.status.collectAsState()
@@ -112,39 +115,42 @@ class MainActivity : ComponentActivity() {
                 enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
                 onDispose {}
             }
-            EqualizerTheme(darkTheme = darkTheme, dynamicColor = dynamicColor) {
-                EqualizerScreen(
-                    state = ScreenState(
-                        settings = settings,
-                        status = status,
-                        volumeFraction = volume,
-                        bypass = bypass,
-                        canUndo = canUndo,
-                        profilesEnabled = profilesEnabled,
-                        appProfilesEnabled = appProfilesEnabled,
-                        playingApp = playingApp,
-                        device = device,
-                        profiles = profiles,
-                        activeProfile = activeProfile,
-                        foreground = foreground,
-                        themeMode = themeMode,
-                        dynamicColor = dynamicColor,
-                        startOnBoot = startOnBoot,
-                        automaticUpdateCheck = automaticUpdateCheck,
-                        updateStatus = updateStatus,
-                    ),
-                    actions = actions,
-                )
-                offeredRelease?.let { release ->
-                    UpdateDialog(
-                        release = release,
-                        onDownload = {
-                            updates.closePrompt()
-                            openUrl(release.downloadUrl)
-                        },
-                        onLater = updates::closePrompt,
-                        onSkip = { updates.skip(release) },
+            DesignTransitionHost {
+                EqualizerTheme(darkTheme = darkTheme, dynamicColor = dynamicColor, liquidGlass = liquidGlass) {
+                    EqualizerScreen(
+                        state = ScreenState(
+                            settings = settings,
+                            status = status,
+                            volumeFraction = volume,
+                            bypass = bypass,
+                            canUndo = canUndo,
+                            profilesEnabled = profilesEnabled,
+                            appProfilesEnabled = appProfilesEnabled,
+                            playingApp = playingApp,
+                            device = device,
+                            profiles = profiles,
+                            activeProfile = activeProfile,
+                            foreground = foreground,
+                            themeMode = themeMode,
+                            dynamicColor = dynamicColor,
+                            liquidGlass = liquidGlass,
+                            startOnBoot = startOnBoot,
+                            automaticUpdateCheck = automaticUpdateCheck,
+                            updateStatus = updateStatus,
+                        ),
+                        actions = actions,
                     )
+                    offeredRelease?.let { release ->
+                        UpdateDialog(
+                            release = release,
+                            onDownload = {
+                                updates.closePrompt()
+                                openUrl(release.downloadUrl)
+                            },
+                            onLater = updates::closePrompt,
+                            onSkip = { updates.skip(release) },
+                        )
+                    }
                 }
             }
         }

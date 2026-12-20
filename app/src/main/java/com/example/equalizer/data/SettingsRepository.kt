@@ -80,6 +80,10 @@ class SettingsRepository(private val context: Context) {
     /** Material You: take the colors from the wallpaper where Android supports it. */
     val dynamicColor: StateFlow<Boolean> = _dynamicColor.asStateFlow()
 
+    private val _liquidGlass = MutableStateFlow(prefs.getBoolean(KEY_LIQUID_GLASS, false))
+    /** Whether panels look like glass instead of plain Material surfaces. */
+    val liquidGlass: StateFlow<Boolean> = _liquidGlass.asStateFlow()
+
     private val _startOnBoot = MutableStateFlow(prefs.getBoolean(KEY_START_ON_BOOT, true))
     /** Whether the effects come back after a reboot if they were on. */
     val startOnBoot: StateFlow<Boolean> = _startOnBoot.asStateFlow()
@@ -170,6 +174,11 @@ class SettingsRepository(private val context: Context) {
     fun setDynamicColor(enabled: Boolean) {
         prefs.edit { putBoolean(KEY_DYNAMIC_COLOR, enabled) }
         _dynamicColor.value = enabled
+    }
+
+    fun setLiquidGlass(enabled: Boolean) {
+        prefs.edit { putBoolean(KEY_LIQUID_GLASS, enabled) }
+        _liquidGlass.value = enabled
     }
 
     fun setStartOnBoot(enabled: Boolean) {
@@ -339,6 +348,7 @@ class SettingsRepository(private val context: Context) {
         _appProfilesEnabled.value = prefs.getBoolean(KEY_APP_PROFILES, false)
         _themeMode.value = readThemeMode()
         _dynamicColor.value = prefs.getBoolean(KEY_DYNAMIC_COLOR, true)
+        _liquidGlass.value = prefs.getBoolean(KEY_LIQUID_GLASS, false)
         _startOnBoot.value = prefs.getBoolean(KEY_START_ON_BOOT, true)
         _profiles.value = readProfiles()
         val restored = prefs.readSettings() ?: AudioSettings()
@@ -365,6 +375,7 @@ class SettingsRepository(private val context: Context) {
         const val KEY_APP_PROFILES = "appProfilesEnabled"
         const val KEY_THEME = "themeMode"
         const val KEY_DYNAMIC_COLOR = "dynamicColor"
+        const val KEY_LIQUID_GLASS = "liquidGlass"
         const val KEY_START_ON_BOOT = "startOnBoot"
         const val LABEL_PREFIX = "label."
         const val BASE_KEY = "base"

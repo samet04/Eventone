@@ -131,6 +131,9 @@
     <string name="theme_dark">Oscuro</string>
     <string name="dynamic_color_title">Colores del sistema (Material You)</string>
     <string name="dynamic_color_description">Usa los colores de tu fondo de pantalla</string>
+    <string name="liquid_glass_title">Liquid Glass</string>
+    <string name="liquid_glass_description">Superficies y controles translúcidos; la barra flotante refracta lo que pasa por debajo</string>
+    <string name="liquid_glass_description_simple">Superficies y controles translúcidos</string>
     <string name="language_title">Idioma</string>
     <string name="language_system">Idioma del sistema</string>
     <string name="language_unsupported">En esta versión de Android, la app usa el idioma del sistema.</string>

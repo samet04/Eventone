@@ -5,18 +5,22 @@ import android.os.Build
 import android.os.LocaleList
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.Box
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.example.equalizer.R
 import com.example.equalizer.data.ThemeMode
 import com.example.equalizer.ui.theme.supportsDynamicColor
@@ -62,6 +66,31 @@ internal fun AppearanceSection(state: ScreenState, actions: ScreenActions) {
                 onCheckedChange = actions.onDynamicColorChange,
             )
         }
+        val transition = LocalDesignTransition.current
+        var switchCentre by remember { mutableStateOf(Offset.Zero) }
+        val inset = with(LocalDensity.current) { 28.dp.toPx() }
+        SwitchRow(
+            title = stringResource(R.string.liquid_glass_title),
+            description = stringResource(
+                if (supportsGlassRefraction) {
+                    R.string.liquid_glass_description
+                } else {
+                    R.string.liquid_glass_description_simple
+                },
+            ),
+            checked = state.liquidGlass,
+            onCheckedChange = { on ->
+                if (transition == null) {
+                    actions.onLiquidGlassChange(on)
+                } else {
+                    transition.run(from = switchCentre) { actions.onLiquidGlassChange(on) }
+                }
+            },
+            modifier = Modifier.onGloballyPositioned {
+                val bounds = it.boundsInRoot()
+                switchCentre = Offset(bounds.right - inset, bounds.center.y)
+            },
+        )
     }
 }
 
@@ -96,8 +125,8 @@ private fun LanguagePicker() {
     }
 
     Box {
-        OutlinedButton(onClick = { expanded = true }) { Text(currentLabel) }
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        AppOutlinedButton(onClick = { expanded = true }) { Text(currentLabel) }
+        AppDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             DropdownMenuItem(text = { Text(systemLabel) }, onClick = { choose("") })
             LANGUAGES.forEach { (tag, name) ->
                 DropdownMenuItem(text = { Text(name) }, onClick = { choose(tag) })

@@ -131,6 +131,9 @@
     <string name="theme_dark">Ciemny</string>
     <string name="dynamic_color_title">Kolory systemowe (Material You)</string>
     <string name="dynamic_color_description">Używa kolorów Twojej tapety</string>
+    <string name="liquid_glass_title">Liquid Glass</string>
+    <string name="liquid_glass_description">Półprzezroczyste panele i przyciski; pływający pasek załamuje to, co przewija się pod nim</string>
+    <string name="liquid_glass_description_simple">Półprzezroczyste panele i przyciski</string>
     <string name="language_title">Język</string>
     <string name="language_system">Język systemu</string>
     <string name="language_unsupported">Na tej wersji Androida aplikacja używa języka systemu.</string>

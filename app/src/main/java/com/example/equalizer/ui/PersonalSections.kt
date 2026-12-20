@@ -11,13 +11,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,11 +29,11 @@ import com.example.equalizer.R
 import com.example.equalizer.dsp.AudioSettings
 import com.example.equalizer.dsp.AutoEq
 import com.example.equalizer.dsp.HearingProfile
+import java.io.IOException
+import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.IOException
-import kotlin.math.roundToInt
 
 private const val MAX_IMPORT_BYTES = 256 * 1024
 
@@ -99,7 +95,7 @@ internal fun CorrectionSection(settings: AudioSettings, onChange: SettingsChange
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.padding(top = 8.dp),
         ) {
-            Button(onClick = { searching = true }) {
+            AppButton(onClick = { searching = true }) {
                 Text(stringResource(R.string.autoeq_search))
             }
         }
@@ -107,10 +103,10 @@ internal fun CorrectionSection(settings: AudioSettings, onChange: SettingsChange
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.padding(top = 4.dp),
         ) {
-            OutlinedButton(onClick = { openFile.launch(arrayOf("text/*", "application/octet-stream")) }) {
+            AppOutlinedButton(onClick = { openFile.launch(arrayOf("text/*", "application/octet-stream")) }) {
                 Text(stringResource(R.string.correction_open))
             }
-            OutlinedButton(onClick = { pasting = true }) {
+            AppOutlinedButton(onClick = { pasting = true }) {
                 Text(stringResource(R.string.correction_paste))
             }
         }
@@ -131,11 +127,12 @@ internal fun CorrectionSection(settings: AudioSettings, onChange: SettingsChange
 
     if (pasting) {
         var text by rememberSaveable { mutableStateOf("") }
-        AlertDialog(
+        AppAlertDialog(
             onDismissRequest = { pasting = false },
             title = { Text(stringResource(R.string.correction_paste)) },
             text = {
                 OutlinedTextField(
+                    shape = fieldShape(),
                     value = text,
                     onValueChange = { text = it },
                     placeholder = { Text("Filter 1: ON PK Fc 100 Hz Gain -3.0 dB Q 0.7") },
@@ -145,7 +142,7 @@ internal fun CorrectionSection(settings: AudioSettings, onChange: SettingsChange
                 )
             },
             confirmButton = {
-                TextButton(
+                AppTextButton(
                     onClick = { if (import(text, defaultName)) pasting = false },
                     enabled = text.isNotBlank(),
                 ) {
@@ -153,7 +150,7 @@ internal fun CorrectionSection(settings: AudioSettings, onChange: SettingsChange
                 }
             },
             dismissButton = {
-                TextButton(onClick = { pasting = false }) { Text(stringResource(R.string.cancel)) }
+                AppTextButton(onClick = { pasting = false }) { Text(stringResource(R.string.cancel)) }
             },
         )
     }
@@ -219,7 +216,7 @@ internal fun HearingSection(state: ScreenState, actions: ScreenActions) {
                 style = MaterialTheme.typography.bodyMedium,
             )
         }
-        Button(onClick = { testing = true }, modifier = Modifier.padding(top = 8.dp)) {
+        AppButton(onClick = { testing = true }, modifier = Modifier.padding(top = 8.dp)) {
             Text(
                 stringResource(
                     if (settings.hasHearingProfile) R.string.hearing_repeat else R.string.hearing_start,

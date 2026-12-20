@@ -5,13 +5,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.SideEffect
@@ -80,7 +76,7 @@ internal fun HearingTestDialog(
         }
     }
 
-    AlertDialog(
+    AppAlertDialog(
         onDismissRequest = {},
         properties = DialogProperties(dismissOnClickOutside = false),
         title = { Text(stringResource(R.string.hearing_title)) },
@@ -98,7 +94,7 @@ internal fun HearingTestDialog(
             }
         },
         confirmButton = {
-            TextButton(
+            AppTextButton(
                 onClick = {
                     if (step >= 0) results += level
                     if (step == steps.lastIndex) {
@@ -123,7 +119,7 @@ internal fun HearingTestDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
+            AppTextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
         },
     )
 }
@@ -153,14 +149,14 @@ private fun TestStep(
             },
         )
         Text(stringResource(R.string.hearing_instruction), style = MaterialTheme.typography.bodyMedium)
-        Slider(
+        AppSlider(
             value = level,
             onValueChange = { onLevelChange(it.roundToInt().toFloat()) },
             valueRange = HearingProfile.MIN_LEVEL_DB..HearingProfile.MAX_LEVEL_DB,
             modifier = Modifier.semantics { contentDescription = levelLabel },
         )
         Row(verticalAlignment = Alignment.CenterVertically) {
-            OutlinedButton(
+            AppOutlinedButton(
                 onClick = { onLevelChange((level - 1f).coerceAtLeast(HearingProfile.MIN_LEVEL_DB)) },
             ) { Text("−") }
             Text(
@@ -171,7 +167,7 @@ private fun TestStep(
                     .padding(horizontal = 8.dp),
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             )
-            OutlinedButton(
+            AppOutlinedButton(
                 onClick = { onLevelChange((level + 1f).coerceAtMost(HearingProfile.MAX_LEVEL_DB)) },
             ) { Text("+") }
         }

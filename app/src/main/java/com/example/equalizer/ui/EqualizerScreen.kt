@@ -2,8 +2,21 @@ package com.example.equalizer.ui
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.media.AudioManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.VisibilityThreshold
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,33 +36,39 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import com.example.equalizer.R
 import com.example.equalizer.audio.EngineStatus
@@ -87,6 +106,7 @@ data class ScreenState(
     val foreground: Boolean,
     val themeMode: ThemeMode,
     val dynamicColor: Boolean,
+    val liquidGlass: Boolean,
     val startOnBoot: Boolean,
     val automaticUpdateCheck: Boolean,
     val updateStatus: UpdateStatus,
@@ -105,6 +125,7 @@ class ScreenActions(
     val onImportBackup: () -> Unit,
     val onThemeModeChange: (ThemeMode) -> Unit,
     val onDynamicColorChange: (Boolean) -> Unit,
+    val onLiquidGlassChange: (Boolean) -> Unit,
     val onStartOnBootChange: (Boolean) -> Unit,
     val onAutomaticUpdateCheckChange: (Boolean) -> Unit,
     val onCheckForUpdate: () -> Unit,
@@ -122,14 +143,54 @@ private enum class Page(val title: Int) {
 fun EqualizerScreen(state: ScreenState, actions: ScreenActions) {
     var page by rememberSaveable { mutableStateOf(Page.SOUND) }
     var showSettings by rememberSaveable { mutableStateOf(false) }
-    if (showSettings) {
-        SettingsScreen(state, actions, onClose = { showSettings = false })
-        return
+    // Kept here so that it survives a look at another tab.
+    val spectrumShown = rememberSaveable { mutableStateOf(false) }
+    // One position per tab.
+    val scrolls = Page.entries.map { rememberScrollState() }
+    AnimatedContent(
+        targetState = showSettings,
+        transitionSpec = { slideAndFade(forward = targetState) },
+        label = "screen",
+    ) { settingsOpen ->
+        if (settingsOpen) {
+            SettingsScreen(state, actions, onClose = { showSettings = false })
+        } else {
+            MainScreen(
+                state = state,
+                actions = actions,
+                page = page,
+                onSelectPage = { page = it },
+                scrolls = scrolls,
+                spectrumShown = spectrumShown,
+                onOpenSettings = { showSettings = true },
+            )
+        }
     }
+}
+
+/** The new content comes from the side it lies on, the old one leaves to the other. */
+private fun slideAndFade(forward: Boolean): ContentTransform {
+    val direction = if (forward) 1 else -1
+    val slide = spring(Spring.DampingRatioNoBouncy, 420f, IntOffset.VisibilityThreshold)
+    return (slideInHorizontally(slide) { it / 4 * direction } + fadeIn(tween(220, delayMillis = 50)))
+        .togetherWith(slideOutHorizontally(slide) { -it / 4 * direction } + fadeOut(tween(130)))
+}
+
+@Composable
+private fun MainScreen(
+    state: ScreenState,
+    actions: ScreenActions,
+    page: Page,
+    onSelectPage: (Page) -> Unit,
+    scrolls: List<ScrollState>,
+    spectrumShown: MutableState<Boolean>,
+    onOpenSettings: () -> Unit,
+) {
+    val glass = LocalGlass.current
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .screenBackground()
             .windowInsetsPadding(WindowInsets.statusBars),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -138,25 +199,59 @@ fun EqualizerScreen(state: ScreenState, actions: ScreenActions) {
                 .widthIn(max = 640.dp)
                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
         ) {
-            Header(state, actions, onOpenSettings = { showSettings = true })
-            PrimaryTabRow(
-                selectedTabIndex = page.ordinal,
-                containerColor = MaterialTheme.colorScheme.background,
-            ) {
-                Page.entries.forEach { entry ->
-                    Tab(
-                        selected = page == entry,
-                        onClick = { page = entry },
-                        text = { Text(stringResource(entry.title), maxLines = 1) },
-                    )
-                }
+            Header(state, actions, onOpenSettings)
+            if (glass == null) MaterialTabs(page, onSelectPage)
+        }
+        if (glass == null) {
+            Pages(state, actions, page, scrolls, spectrumShown)
+        } else {
+            Box(contentAlignment = Alignment.TopCenter) {
+                val source = rememberLensSource()
+                Pages(
+                    state = state,
+                    actions = actions,
+                    page = page,
+                    scrolls = scrolls,
+                    spectrumShown = spectrumShown,
+                    topSpace = GLASS_TABS_SPACE,
+                    modifier = Modifier.lensSource(source),
+                )
+                // Lets the content fade out below the header instead of cutting it off.
+                Spacer(
+                    Modifier
+                        .fillMaxWidth()
+                        .height(28.dp)
+                        .background(Brush.verticalGradient(listOf(glass.base, glass.base.copy(alpha = 0f)))),
+                )
+                GlassTabs(glass, source, page, onSelectPage, scrolls)
             }
         }
+    }
+}
+
+private val GLASS_TABS_SPACE = 60.dp
+
+@Composable
+private fun Pages(
+    state: ScreenState,
+    actions: ScreenActions,
+    page: Page,
+    scrolls: List<ScrollState>,
+    spectrumShown: MutableState<Boolean>,
+    modifier: Modifier = Modifier,
+    topSpace: Dp = 0.dp,
+) {
+    AnimatedContent(
+        targetState = page,
+        transitionSpec = { slideAndFade(forward = targetState.ordinal > initialState.ordinal) },
+        label = "page",
+        modifier = modifier.fillMaxSize(),
+    ) { shown ->
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 // Outside the scroll container, so that content ends below the tabs.
-                .verticalScroll(rememberScrollState()),
+                .verticalScroll(scrolls[shown.ordinal]),
             contentAlignment = Alignment.TopCenter,
         ) {
             Column(
@@ -167,12 +262,13 @@ fun EqualizerScreen(state: ScreenState, actions: ScreenActions) {
                             WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom,
                         ),
                     )
+                    .padding(top = topSpace)
                     .padding(horizontal = 16.dp, vertical = 12.dp)
                     .alpha(if (state.settings.enabled) 1f else 0.55f),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                when (page) {
-                    Page.SOUND -> SoundPage(state, actions.onChange)
+                when (shown) {
+                    Page.SOUND -> SoundPage(state, actions.onChange, spectrumShown)
                     Page.DYNAMICS -> DynamicsPage(state, actions.onChange)
                     Page.SPACE -> SpacePage(state, actions.onChange)
                     Page.PERSONAL -> PersonalPage(state, actions)
@@ -181,6 +277,69 @@ fun EqualizerScreen(state: ScreenState, actions: ScreenActions) {
         }
     }
 }
+
+@Composable
+private fun MaterialTabs(page: Page, onSelect: (Page) -> Unit) {
+    PrimaryTabRow(
+        selectedTabIndex = page.ordinal,
+        containerColor = MaterialTheme.colorScheme.background,
+    ) {
+        Page.entries.forEach { entry ->
+            Tab(
+                selected = page == entry,
+                onClick = { onSelect(entry) },
+                text = { Text(stringResource(entry.title), maxLines = 1) },
+            )
+        }
+    }
+}
+
+/** A bar floating above the content, which shows through bent. */
+@Composable
+private fun GlassTabs(
+    glass: GlassStyle,
+    source: LensSource,
+    page: Page,
+    onSelect: (Page) -> Unit,
+    scrolls: List<ScrollState>,
+) {
+    // The change of pages moves the content without scrolling, so the bar follows every frame.
+    val frame = remember { mutableLongStateOf(0L) }
+    LaunchedEffect(page) {
+        val start = withFrameNanos { it }
+        do {
+            withFrameNanos { frame.longValue = it }
+        } while (frame.longValue - start < PAGE_CHANGE_NS)
+    }
+    GlassSegments(
+        glass = glass,
+        count = Page.entries.size,
+        selected = page.ordinal,
+        onSelect = { onSelect(Page.entries[it]) },
+        height = 50.dp,
+        role = Role.Tab,
+        modifier = Modifier
+            .widthIn(max = 640.dp)
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+            .padding(horizontal = 16.dp, vertical = 6.dp)
+            .fillMaxWidth()
+            .glassLens(glass, source, 25.dp) {
+                frame.longValue
+                scrolls[page.ordinal].value
+            },
+    ) { index ->
+        Text(
+            text = stringResource(Page.entries[index].title),
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurface,
+            autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 14.sp),
+            maxLines = 1,
+            modifier = Modifier.padding(horizontal = 6.dp),
+        )
+    }
+}
+
+private const val PAGE_CHANGE_NS = 700_000_000L
 
 @Composable
 private fun Header(state: ScreenState, actions: ScreenActions, onOpenSettings: () -> Unit) {
@@ -203,14 +362,14 @@ private fun Header(state: ScreenState, actions: ScreenActions, onOpenSettings: (
                     },
                 )
             }
-            IconButton(onClick = onOpenSettings, modifier = Modifier.padding(end = 8.dp)) {
+            AppIconButton(onClick = onOpenSettings, modifier = Modifier.padding(end = 8.dp)) {
                 Icon(
                     painter = painterResource(R.drawable.ic_settings),
                     contentDescription = stringResource(R.string.settings_title),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Switch(
+            AppSwitch(
                 checked = state.settings.enabled,
                 onCheckedChange = actions.onMasterChange,
                 modifier = Modifier.semantics { contentDescription = switchLabel },
@@ -220,14 +379,14 @@ private fun Header(state: ScreenState, actions: ScreenActions, onOpenSettings: (
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            FilterChip(
+            AppChip(
                 selected = state.bypass,
                 onClick = { actions.onBypassChange(!state.bypass) },
                 enabled = state.settings.enabled,
                 label = { Text(stringResource(R.string.compare_original)) },
             )
             Spacer(Modifier.weight(1f))
-            TextButton(onClick = actions.onUndo, enabled = state.canUndo) {
+            AppTextButton(onClick = actions.onUndo, enabled = state.canUndo) {
                 Text(stringResource(R.string.undo))
             }
         }
@@ -247,15 +406,23 @@ private fun statusText(enabled: Boolean, status: EngineStatus): String = when {
 // Klang
 
 @Composable
-private fun SoundPage(state: ScreenState, onChange: SettingsChange) {
-    GraphicEqSection(state, onChange)
+private fun SoundPage(
+    state: ScreenState,
+    onChange: SettingsChange,
+    spectrumShown: MutableState<Boolean>,
+) {
+    GraphicEqSection(state, onChange, spectrumShown)
     LoudnessSection(state.settings, state.volumeFraction, onChange)
     BassSection(state.settings, onChange)
     TrebleSection(state.settings, onChange)
 }
 
 @Composable
-private fun GraphicEqSection(state: ScreenState, onChange: SettingsChange) {
+private fun GraphicEqSection(
+    state: ScreenState,
+    onChange: SettingsChange,
+    spectrumShown: MutableState<Boolean>,
+) {
     val settings = state.settings
     var editRight by rememberSaveable { mutableStateOf(false) }
     var inputBand by remember { mutableStateOf<Int?>(null) }
@@ -275,17 +442,18 @@ private fun GraphicEqSection(state: ScreenState, onChange: SettingsChange) {
         checked = settings.eqEnabled,
         onCheckedChange = { on -> onChange { it.copy(eqEnabled = on) } },
     ) {
-        val spectrum = spectrumState(state.foreground)
+        val spectrum = spectrumState(state.foreground, spectrumShown)
         ResponseGraph(
             settings = settings,
             volumeFraction = state.volumeFraction,
-            spectrumDb = spectrum.levels,
+            spectrum = spectrum.analyzer,
+            audible = settings.enabled && !state.bypass,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(96.dp),
+                .height(120.dp),
         )
         Row(verticalAlignment = Alignment.CenterVertically) {
-            FilterChip(
+            AppChip(
                 selected = spectrum.shown,
                 onClick = spectrum.toggle,
                 label = { Text(stringResource(R.string.spectrum)) },
@@ -373,7 +541,7 @@ private fun GraphicEqSection(state: ScreenState, onChange: SettingsChange) {
             checked = settings.autoPreamp,
             onCheckedChange = { on -> onChange { it.copy(autoPreamp = on) } },
         )
-        TextButton(
+        AppTextButton(
             onClick = {
                 onChange {
                     it.copy(eqGainsDb = AudioSettings.flatEq(), eqGainsRightDb = AudioSettings.flatEq())
@@ -404,17 +572,17 @@ private fun GraphicEqSection(state: ScreenState, onChange: SettingsChange) {
 
 private class SpectrumUi(
     val shown: Boolean,
-    val levels: FloatArray?,
+    val analyzer: SpectrumAnalyzer?,
     val unavailable: Boolean,
     val toggle: () -> Unit,
 )
 
-/** Switches the analyzer, asks for the microphone permission it needs and smooths its output. */
+/** Switches the analyzer and asks for the microphone permission it needs. */
 @Composable
-private fun spectrumState(foreground: Boolean): SpectrumUi {
+private fun spectrumState(foreground: Boolean, shownState: MutableState<Boolean>): SpectrumUi {
     val context = LocalContext.current
-    var shown by rememberSaveable { mutableStateOf(false) }
-    var levels by remember { mutableStateOf<FloatArray?>(null) }
+    var shown by shownState
+    var analyzer by remember { mutableStateOf<SpectrumAnalyzer?>(null) }
     var unavailable by remember { mutableStateOf(false) }
     val permission = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
@@ -425,29 +593,23 @@ private fun spectrumState(foreground: Boolean): SpectrumUi {
 
     val active = shown && foreground && granted()
     DisposableEffect(active) {
-        val analyzer = if (active) {
-            SpectrumAnalyzer.create { incoming ->
-                // Rise at once, fall slowly, like the meters on a mixing desk.
-                val previous = levels
-                levels = if (previous == null) {
-                    incoming
-                } else {
-                    FloatArray(incoming.size) { i -> maxOf(incoming[i], previous[i] - 3f) }
-                }
-            }
+        val created = if (active) {
+            val audioManager = context.getSystemService(AudioManager::class.java)
+            SpectrumAnalyzer.create(SPECTRUM_EDGES, musicActive = audioManager::isMusicActive)
         } else {
             null
         }
-        unavailable = active && analyzer == null
+        analyzer = created
+        unavailable = active && created == null
         onDispose {
-            analyzer?.release()
-            levels = null
+            created?.release()
+            analyzer = null
         }
     }
 
     return SpectrumUi(
         shown = shown,
-        levels = levels,
+        analyzer = analyzer,
         unavailable = unavailable,
         toggle = {
             when {
@@ -465,10 +627,11 @@ internal fun SwitchRow(
     description: String,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .toggleable(checked, role = Role.Switch, onValueChange = onCheckedChange)
             .padding(vertical = 8.dp),
@@ -481,7 +644,7 @@ internal fun SwitchRow(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        Switch(checked = checked, onCheckedChange = null)
+        AppSwitch(checked = checked, onCheckedChange = null)
     }
 }
 

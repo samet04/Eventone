@@ -131,6 +131,9 @@
     <string name="theme_dark">Dark</string>
     <string name="dynamic_color_title">System colors (Material You)</string>
     <string name="dynamic_color_description">Uses the colors of your wallpaper</string>
+    <string name="liquid_glass_title">Liquid Glass</string>
+    <string name="liquid_glass_description">Translucent surfaces and controls; the floating tab bar bends what scrolls beneath it</string>
+    <string name="liquid_glass_description_simple">Translucent surfaces and controls</string>
     <string name="language_title">Language</string>
     <string name="language_system">System language</string>
     <string name="language_unsupported">On this Android version the app follows the system language.</string>

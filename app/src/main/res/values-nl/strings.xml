@@ -131,6 +131,9 @@
     <string name="theme_dark">Donker</string>
     <string name="dynamic_color_title">Systeemkleuren (Material You)</string>
     <string name="dynamic_color_description">Gebruikt de kleuren van je achtergrond</string>
+    <string name="liquid_glass_title">Liquid Glass</string>
+    <string name="liquid_glass_description">Doorschijnende vlakken en knoppen; de zwevende balk breekt wat eronder scrolt</string>
+    <string name="liquid_glass_description_simple">Doorschijnende vlakken en knoppen</string>
     <string name="language_title">Taal</string>
     <string name="language_system">Systeemtaal</string>
     <string name="language_unsupported">Op deze Android-versie volgt de app de systeemtaal.</string>

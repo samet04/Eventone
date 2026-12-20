@@ -27,7 +27,7 @@ support it.
 - Automatic pre-amp that prevents clipping from boosts
 - Equal loudness: keeps bass and treble audible at low volume (ISO 226)
 - Bass and treble booster with adjustable corner frequency
-- Live spectrum analyzer and response graph
+- Smooth live spectrum, shown with the equalizer applied, and response graph
 
 **Dynamics**
 - Compressor / night mode for films with quiet dialogue
@@ -51,6 +51,7 @@ support it.
 - Opens from the "Equalizer" entry of music players
 - Update check: reports new releases on GitHub, with the option to skip a version
 - Material You colors, light and dark theme, themed icon
+- Optional Liquid Glass look; its refraction needs Android 13 or later
 - English, German, Spanish, French, Italian, Dutch, Polish, Portuguese and Turkish
 
 ## How it works
@@ -104,3 +105,6 @@ Apache License 2.0 and keep their own license.
 Headphone corrections come from the [AutoEQ](https://github.com/jaakkopasanen/AutoEq) project by
 Jaakko Pasanen, released under the MIT license. They are downloaded on demand and not included
 in this repository.
+
+The Liquid Glass look is inspired by [liquid-glass-react](https://github.com/rdev/liquid-glass-react)
+by Max Rovensky. It is an independent implementation and contains no code from that project.
