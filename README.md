@@ -2,6 +2,16 @@
   <img src="docs/images/hero.png" alt="Eventone, a system-wide equalizer for Android, in light and dark theme">
 </p>
 
+<p align="center">
+  <a href="https://github.com/samet04/Eventone/releases/latest"><img src="https://img.shields.io/github/v/release/samet04/Eventone?label=Release&color=3B4A78" alt="Latest release"></a>
+  <a href="https://github.com/samet04/Eventone/releases"><img src="https://img.shields.io/github/downloads/samet04/Eventone/total?label=Downloads&color=3B4A78" alt="Downloads"></a>
+  <img src="https://img.shields.io/badge/Android-9%2B-3DDC84?logo=android&logoColor=white" alt="Android 9 or later">
+  <img src="https://img.shields.io/badge/Root-not%20required-2EA043" alt="No root required">
+  <img src="https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin and Jetpack Compose">
+  <img src="https://img.shields.io/badge/Languages-9-1F6FEB" alt="9 languages">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey" alt="License CC BY-NC-SA 4.0"></a>
+</p>
+
 # Eventone
 
 Eventone is a system-wide equalizer and sound processor for Android. It works with every app that plays
